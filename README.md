@@ -2,7 +2,7 @@
 
 Site de Tratamento Miofuncional da Dra. Nayane Moreno (Cirurgiã-Dentista, CRO-SE 2301, Aracaju/SE).
 
-> **Estado: primeira versão da página no ramo `estrutura-visual` (03/12/2026).** Construída sobre o site de Ortodontia (`felipegaabrielDEV/LP2-NayaneMoreno`, commit `b3ae086`), com a mesma identidade visual e os mesmos componentes, adaptados à Miofuncional. Ainda não publicada: falta a aprovação do Felipe. Textos em azul na página são da prévia e precisam da validação da Dra. Nayane; marcas amarelas são informação que falta.
+> **Estado: prévia 1 (03/12/2026), publicada com `noindex` em https://felipegaabrieldev.github.io/LP-NayaneMoreno-Miofuncional/.** Construída sobre o site de Ortodontia (`felipegaabrielDEV/LP2-NayaneMoreno`, commit `b3ae086`), com a mesma identidade visual e os mesmos componentes, adaptados à Miofuncional. Textos em azul na página são da prévia e precisam da validação da Dra. Nayane; marcas amarelas são informação que falta.
 
 ## Sobre o projeto
 
@@ -20,6 +20,7 @@ HTML, CSS e JavaScript puros, sem framework nem build, publicados pelo GitHub Pa
 ├── index.html                    # Página principal (seções abaixo)
 ├── 404.html                      # Página de endereço inexistente
 ├── politica-de-privacidade.html  # Rascunho, para revisão jurídica
+├── _config.yml                   # Tira CLAUDE.md, README.md e docs/ do site publicado
 ├── styles.css                    # Visual da Ortodontia + "Blocos da Miofuncional" no fim do arquivo
 ├── script.js                     # Menu, FAQ, carrossel, links do WhatsApp e botão "ocultar pendências"
 ├── consent.js                    # Aviso de cookies (Estatística e Marketing; tudo negado por padrão)
@@ -69,6 +70,9 @@ Da Dra. Nayane:
 - [ ] Imagens do tratamento, só com autorização escrita do responsável
 - [ ] Uma logo e um ícone sem "Ortodontia" e sem o fio do aparelho (hoje: nome em texto e favicon provisório)
 - [ ] Confirmar o CNPJ na política de privacidade (é o mesmo da Ortodontia)
+- [ ] Confirmar endereço e horário para este site (hoje: os mesmos do site de Ortodontia)
+- [ ] Confirmar a autorização do fabricante para usar a marca Myobrace no site
+- [ ] Perguntas do formulário a partir do roteiro da Miofuncional (hoje: faixa de idade, nome e WhatsApp)
 
 Do Felipe:
 - [ ] Aprovar esta versão antes de qualquer publicação
@@ -77,13 +81,17 @@ Do Felipe:
 - [ ] Criar o contêiner do Google Tag Manager (ou decidir usar o da Ortodontia)
 - [ ] Criar os cinco links da Tintim deste projeto (Bio, Perfil do Google, Meta Ads, Google Ads e origem não identificada). Nunca usar os da Ortodontia
 - [ ] Decidir se o site pode citar a Ortodontia (e o contrário)
+- [ ] Decidir se a mensagem do WhatsApp leva as respostas do formulário pelo link da Tintim, como na Ortodontia (`ENVIAR_RESPOSTAS` em `rastreio.js`)
+- [ ] Nomes de campanha e de anúncio **sem sintoma** (ex.: nada de "ronco-infantil"): `utm_campaign` e `utm_content` vão para o `dataLayer` no envio do formulário
+- [ ] Ao montar o GTM, não criar públicos de remarketing: o site nega a personalização de anúncios (site de saúde de crianças)
 - [ ] Definir como o perfil do Google e a bio do Instagram vão apontar para os dois sites
 
 Da agência:
-- [ ] Conferir a norma do CFO e do CRO-SE por escrito (nome do tratamento, fronteira com a Fonoaudiologia, imagens e depoimentos)
+- [ ] Conferir a norma do CFO e do CRO-SE por escrito (nome do tratamento, fronteira com a Fonoaudiologia e com a Fisioterapia, imagens e depoimentos)
+- [ ] Quando o domínio entrar: trocar a `<base>` da `404.html` para `/`, criar `CNAME`, `robots.txt` e `sitemap.xml` e pôr o `canonical`
+- [ ] Atualizar o estado no `CLAUDE.md` e, no `padrao-tecnico.md`, os eventos usados (`click_whatsapp`, sem telefone com hash, como na Ortodontia)
 - [ ] Revisão jurídica da política de privacidade (dados de crianças e adolescentes, Tintim se entrar)
 - [ ] Adaptar `ferramentas/testar-tintim.js` quando os links da Tintim existirem
-- [ ] Revisão independente (subagente `revisor`) antes da prévia
 
 ## Autor
 
