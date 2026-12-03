@@ -1,201 +1,746 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <!-- Prévia não é lançamento (CLAUDE.md, regra 5): fica fora do Google até a aprovação final. -->
+
+    <!-- Consentimento (LGPD): tudo começa NEGADO e só muda quando a pessoa escolhe no aviso de cookies.
+         Precisa vir ANTES do Google Tag Manager. Se a pessoa já escolheu numa visita anterior, a escolha salva
+         (localStorage "nm_consent") é reaplicada aqui, antes de qualquer tag rodar. O aviso fica no consent.js.
+         Mesmo código do site de Ortodontia: os dois sites ficam em endereços diferentes, então cada um guarda a sua escolha. -->
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag("consent", "default", {
+            ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+            analytics_storage: "denied", wait_for_update: 500
+        });
+        gtag("set", "ads_data_redaction", true);
+        (function () {
+            try {
+                var c = JSON.parse(localStorage.getItem("nm_consent") || "null");
+                if (c && c.v === 1) {
+                    gtag("consent", "update", {
+                        analytics_storage: c.a ? "granted" : "denied",
+                        ad_storage: c.m ? "granted" : "denied",
+                        ad_user_data: c.m ? "granted" : "denied",
+                        ad_personalization: "denied" // site de saúde: sem personalização/remarketing do Google
+                    });
+                    dataLayer.push({ event: "consent_update", consent_analytics: !!c.a, consent_marketing: !!c.m, consent_externo: false });
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <!-- Google Tag Manager. [PENDENTE: contêiner desta campanha. O Felipe decide se a Miofuncional ganha um contêiner próprio
+         ou usa o da Ortodontia com outra propriedade do GA4 e outro pixel.] Enquanto o ID (último valor da linha abaixo)
+         estiver vazio, nada carrega. Quando houver ID, acrescente também o <noscript> do GTM logo depois do <body>. -->
+    <script>(function (w, d, s, l, i) {
+            if (!i) return;
+            w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" }); var f = d.getElementsByTagName(s)[0],
+                j = d.createElement(s), dl = l != "dataLayer" ? "&l=" + l : ""; j.async = true; j.src =
+                    "https://www.googletagmanager.com/gtm.js?id=" + i + dl; f.parentNode.insertBefore(j, f);
+        })(window, document, "script", "dataLayer", "");</script>
+    <!-- Fim do Google Tag Manager -->
+
+    <!-- PRÉVIA: enquanto não houver aprovação final, a página fica fora dos buscadores. -->
     <meta name="robots" content="noindex, nofollow">
-    <title>Tratamento Miofuncional em Aracaju — Dra. Nayane Moreno (estrutura)</title>
-    <meta name="description" content="Estrutura visual interna do site de Tratamento Miofuncional da Dra. Nayane Moreno. Textos pendentes marcados.">
-    <meta name="theme-color" content="#0F7A64">
+
+    <!-- [PENDENTE: nome do tratamento. "Tratamento Miofuncional" é título de trabalho até a Dra. confirmar e a norma do CFO ser conferida.] -->
+    <title>Dra. Nayane Moreno | Tratamento Miofuncional em Aracaju</title>
+    <meta name="description" content="Avaliação miofuncional para crianças em Aracaju com a Dra. Nayane Moreno, Cirurgiã-Dentista (CRO-SE 2301): respiração, posição da língua, mastigação e sono.">
+    <meta name="theme-color" content="#16AD8E">
+
+    <!-- Prévia ao compartilhar o link. [PENDENTE: domínio deste site (og:url) e o cartão de 1200 × 630 px (og:image),
+         que pode ser feito com a ferramenta do site de Ortodontia (ferramentas/cartao-compartilhar.html).] -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Dra. Nayane Moreno">
+    <meta property="og:title" content="Dra. Nayane Moreno | Tratamento Miofuncional em Aracaju">
+    <meta property="og:description" content="Avaliação da respiração, da língua, da mastigação e do sono das crianças. Cirurgiã-Dentista, CRO-SE 2301.">
+    <meta name="twitter:card" content="summary">
+
+    <!-- Contato: o script lê daqui. WhatsApp só com dígitos (DDI + DDD + número).
+         [PENDENTE: confirmar com o Felipe se a Miofuncional usa o mesmo WhatsApp do consultório.] -->
+    <meta name="whatsapp-number" content="5579999452813">
+    <meta name="instagram-url" content="https://www.instagram.com/dranayanemoreno/">
+
+    <!-- Dados para o Google. Mesmo consultório do site de Ortodontia. Se mudar algo no rodapé, mude aqui também. -->
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Dentist","name":"Dra. Nayane Moreno","telephone":"+55-79-99945-2813",
+     "address":{"@type":"PostalAddress","streetAddress":"Rua Senador Rollemberg, 562","addressLocality":"Aracaju","addressRegion":"SE","postalCode":"49015-120","addressCountry":"BR","description":"São José"},
+     "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"08:00","closes":"12:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"14:00","closes":"17:00"}],
+     "sameAs":["https://www.instagram.com/dranayanemoreno/"]}
+    </script>
+
+    <!-- [PENDENTE: ícone neutro da marca. O favicon da Ortodontia tem o fio do aparelho; este é provisório.] -->
+    <link rel="icon" href="assets/marca/favicon-provisorio.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="preload" as="image" href="assets/profissional/dra-nayane-topo-560.webp" media="(max-width: 700px)">
+    <link rel="preload" as="image" href="assets/profissional/dra-nayane-topo-900.webp" imagesrcset="assets/profissional/dra-nayane-topo-560.webp 560w, assets/profissional/dra-nayane-topo-900.webp 900w" imagesizes="(min-width: 1024px) 460px, 86vw">
     <link rel="stylesheet" href="styles.css?v=20261203-01">
 </head>
 <body>
-    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-    <!-- Faixa de aviso: some quando o site for para o ar. Explica as marcas da página. -->
-    <div class="aviso-previa" role="note">
-        <strong>Estrutura interna (03/12/2026).</strong>
-        <span class="chip chip-pendente">PENDENTE</span> falta informação ·
-        <span class="chip chip-validar">A VALIDAR</span> rascunho a partir de respostas dadas para a Ortodontia, a confirmar com a Dra.
+<!-- Ícones usados no site (um único sprite, sem bibliotecas externas). Os da Ortodontia que falavam de aparelho saíram;
+     os novos (respiração, língua, sono, postura, equipe) seguem o mesmo traço: linha de 1,8 e pontas arredondadas. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.7 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1.1.1-1.8-.2-3.8-1.4-6.3-5.3-6.5-5.6-.1-.2-1.2-1.6-1.2-3 0-1.5.8-2.2 1-2.5.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.3 0 .5l-.7 1c-.1.2-.3.3-.1.6.2.3.8 1.2 1.6 2 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.7-.1l1.1-1.3c.2-.3.4-.3.7-.2l2.2 1.1c.3.2.5.2.6.4.1.1.1.7-.2 1.4Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></g></symbol>
+    <symbol id="i-navegar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 11 21 3l-8 18-2-8-8-2Z"/></symbol>
+    <symbol id="i-prancheta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5M8.5 10h7M8.5 13.5h7M8.5 17h4"/></g></symbol>
+    <symbol id="i-chat-pontos" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5c4.7 0 8.5 3.3 8.5 7.5S16.7 18.5 12 18.5c-1 0-2-.1-2.9-.4L4.5 20l1.2-3.6C4.3 15 3.5 13.1 3.5 11c0-4.2 3.8-7.5 8.5-7.5Z"/></g><g fill="currentColor"><circle cx="8.3" cy="11" r="1.1"/><circle cx="12" cy="11" r="1.1"/><circle cx="15.7" cy="11" r="1.1"/></g></symbol>
+    <symbol id="i-dente" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7 4c-2.2 0-3.5 1.6-3.5 4 0 3 1.4 4.2 1.8 7 .3 2 .6 4 1.9 4s1.4-2.2 1.9-3.6c.3-.9.6-1.4 1.4-1.4s1.1.5 1.4 1.4c.5 1.4.6 3.6 1.9 3.6s1.6-2 1.9-4c.4-2.8 1.8-4 1.8-7 0-2.4-1.3-4-3.5-4-1.7 0-2.5.8-4 .8S8.7 4 7 4Z"/></symbol>
+    <symbol id="i-prancheta-ok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9 4.5V4a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 4v.5"/><path d="m8.4 10.2 1 1 2-2"/><path d="M13.6 10.4h2.2"/><path d="m8.4 15.2 1 1 2-2"/><path d="M13.6 15.4h2.2"/></g></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <!-- Novos da Miofuncional -->
+    <symbol id="i-respira" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 9h10.5a3 3 0 1 0-3-3"/><path d="M3 13h15a3 3 0 1 1-3 3"/><path d="M3 17h7"/></g></symbol>
+    <symbol id="i-boca-aberta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M7.6 10.4c.8.8 2 .8 2.8 0M13.6 10.4c.8.8 2 .8 2.8 0"/><ellipse cx="12" cy="15.4" rx="1.8" ry="2"/></g></symbol>
+    <symbol id="i-ronco" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5.5L4 11.5h5.5"/><path d="M13 3.5h4l-4 4.5h4"/><path d="M3.5 18c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0 3.2-1.6 4.8 0 2.4 1 2.6.8"/></g></symbol>
+    <symbol id="i-ranger" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5C4 7.5 5.5 6 7.5 6h9C18.5 6 20 7.5 20 9.5"/><path d="M4 14.5c0 2 1.5 3.5 3.5 3.5h9c2 0 3.5-1.5 3.5-3.5"/><path d="m4 12 2-1.6 2 1.6 2-1.6 2 1.6 2-1.6 2 1.6 2-1.6 2 1.6"/></g></symbol>
+    <symbol id="i-sono" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9 9.5Z"/><path d="M15 3.5c1 .6 1.6 1.4 1.8 2.5M19 6.5c.7.7 1 1.5 1 2.5"/></g></symbol>
+    <symbol id="i-postura" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.6" r="2.1"/><path d="M12 7.8c-1.4 2.8 1.4 5.6 0 8.7"/><path d="M7.5 10.5c1.6 1.1 7.4 1.1 9 0"/><path d="m12 16.5-3 4.5M12 16.5l3 4.5"/></g></symbol>
+    <symbol id="i-lingua" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5c3-3.5 14-3.5 17 0-3 3.5-14 3.5-17 0Z"/><path d="M8.8 12.4c0 3.6 1.4 6.1 3.2 6.1s3.2-2.5 3.2-6.1"/><path d="M12 13.2v2.6"/></g></symbol>
+    <symbol id="i-arcada" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5c0 7.5 3 12.5 7 12.5s7-5 7-12.5"/><path d="M5.6 9.5h2.2M6.8 13.3l1.8-.8M9.6 16.2l1-1.6M14.4 16.2l-1-1.6M17.2 13.3l-1.8-.8M18.4 9.5h-2.2"/></g></symbol>
+    <symbol id="i-fala" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5h3l4.5-3.5v12l-4.5-3.5h-3z"/><path d="M15 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></g></symbol>
+    <symbol id="i-pulmao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v8"/><path d="M12 9.5c-1.8-1.8-5.6-1.3-6.3 2.6-.5 3-.6 6.3 1.4 6.8 2.5.7 4.9-1.4 4.9-4.6"/><path d="M12 9.5c1.8-1.8 5.6-1.3 6.3 2.6.5 3 .6 6.3-1.4 6.8-2.5.7-4.9-1.4-4.9-4.6"/></g></symbol>
+    <symbol id="i-ouvido" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 9a5 5 0 1 1 10 0c0 3.4-3.4 4-3.4 7.2a2.8 2.8 0 0 1-5 1.6"/><path d="M10.3 9.4a2.3 2.3 0 1 1 3.4 2"/></g></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r=".5" fill="currentColor"/></g></symbol>
+    <symbol id="i-lampada" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 17.5h5M10.5 20.5h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1.1 1.2 1.1 2v.7h5v-.7c0-.8.5-1.5 1.1-2A6 6 0 0 0 12 3Z"/></g></symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- PRÉVIA: legenda das marcas. Some com o botão "ocultar pendências" (canto de baixo, à esquerda) e sai antes do lançamento. -->
+<div class="previa-faixa" role="note">Prévia interna, fora do Google. <span class="pend">amarelo</span> falta informação · <span class="pend pend-validar">azul</span> texto escrito para a prévia, a validar com a Dra. Nayane</div>
+
+<!-- =========================== MENU =========================== -->
+<!-- O ícone da logo (dente com fio de aparelho) não entra neste site: só o nome, com a tipografia da logo. Ver .nome-marca no CSS. -->
+<header class="topo" id="topo">
+    <div class="container topo-linha">
+        <a class="marca" href="#inicio" aria-label="Dra. Nayane Moreno, início">
+            <span class="marca-texto">
+                <strong><span class="m1">Nayane</span><span class="m2">Moreno</span></strong>
+                <small>Miofuncional · CRO-SE 2301</small>
+            </span>
+        </a>
+        <nav class="menu" aria-label="Seções">
+            <a href="#sinais">Sinais</a>
+            <a href="#como-funciona">Avaliação</a>
+            <a href="#etapas">Tratamento</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#consultorio">Consultório</a>
+            <a href="#duvidas">Dúvidas</a>
+        </nav>
+        <a class="botao botao-pequeno botao-destaque so-desktop" href="#" data-wa data-wa-origin="menu"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação</a>
+        <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-movel" aria-label="Abrir menu"><span></span><span></span><span></span></button>
     </div>
+    <div class="menu-movel" id="menu-movel" hidden>
+        <nav aria-label="Seções (celular)">
+            <a href="#sinais">Sinais para observar</a>
+            <a href="#como-funciona">Como é a avaliação</a>
+            <a href="#etapas">Etapas do tratamento</a>
+            <a href="#sobre">Sobre a Dra. Nayane</a>
+            <a href="#consultorio">Consultório</a>
+            <a href="#duvidas">Dúvidas</a>
+        </nav>
+        <a class="botao botao-destaque" href="#" data-wa data-wa-origin="menu_mobile"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação pelo WhatsApp</a>
+    </div>
+</header>
 
-    <header class="topo" id="topo">
-        <div class="container topo-linha">
-            <a class="marca" href="#topo" aria-label="Dra. Nayane Moreno, início">
-                <!-- A logo atual traz "Ortodontia" no nome e não serve aqui: marca em texto até chegar uma versão neutra. -->
-                <span class="marca-nome">Nayane <em>Moreno</em></span>
-                <span class="marca-sub">Cirurgiã-Dentista</span>
-            </a>
-            <nav class="menu" aria-label="Principal">
-                <a href="#sinais">Sinais</a>
-                <a href="#avaliacao">Avaliação</a>
-                <a href="#sobre">Sobre</a>
-                <a href="#perguntas">Perguntas</a>
-            </nav>
-            <a class="botao botao-pequeno" href="#whatsapp-pendente" data-wa data-wa-origin="menu">Falar no WhatsApp</a>
-        </div>
-    </header>
+<main id="conteudo">
 
-    <main id="conteudo">
-        <!-- 1. Topo -->
-        <section class="hero" aria-labelledby="t-hero">
-            <div class="container hero-grade">
-                <div class="hero-texto">
-                    <p class="rotulo">Aracaju · Sergipe</p>
-                    <h1 id="t-hero">Tratamento Miofuncional <em>em Aracaju</em></h1>
-                    <p class="marca-trabalho">Título de trabalho. <span class="chip chip-pendente">PENDENTE</span> nome do tratamento e título a confirmar com a Dra. e com a norma do CFO.</p>
-                    <p class="pendente">[PENDENTE: frase curta que explique o tratamento em linguagem simples, escrita com a Dra. Nayane]</p>
-                    <div class="acoes">
-                        <a class="botao" href="#whatsapp-pendente" data-wa data-wa-origin="hero">
-                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.5 7.3L3 20.5l1.7-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>
-                            Agendar a avaliação pelo WhatsApp
-                        </a>
-                    </div>
-                    <p class="credencial">Dra. Nayane Moreno · Cirurgiã-Dentista · CRO-SE 2301</p>
+    <!-- =========================== TOPO =========================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+        <div class="container hero-grade">
+            <div class="hero-texto">
+                <span class="rotulo">Tratamento Miofuncional em Aracaju</span>
+                <h1 id="hero-titulo">Seu filho dorme de boca aberta, <em>ronca ou range os dentes?</em></h1>
+                <p class="lead">Esses sinais podem estar ligados à respiração, à posição da língua e à mastigação. Com <span class="realce">15 anos de Odontologia</span>, a Dra. Nayane avalia <strong>como a criança respira, engole, mastiga e dorme</strong> e explica com calma o caminho indicado para cada caso.</p>
+                <div class="hero-acoes">
+                    <a class="botao botao-destaque" href="#" data-wa data-wa-origin="hero"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero agendar a avaliação</a>
+                    <a class="link-seta" href="#sinais">Ver os sinais para observar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 </div>
-                <div class="hero-foto">
-                    <img src="assets/profissional/dra-nayane-topo-900.webp" srcset="assets/profissional/dra-nayane-topo-560.webp 560w, assets/profissional/dra-nayane-topo-900.webp 900w" sizes="(max-width: 700px) 80vw, 420px" width="900" height="1125" alt="Dra. Nayane Moreno, cirurgiã-dentista, sorrindo, de blazer rosa claro e blusa branca">
+                <span class="pend pend-validar pend-bloco">A validar com a Dra.: título, sinais e texto acima, e o "2019" ao lado da foto (curso de Miofuncional). Nome do tratamento a conferir com a norma do CFO.</span>
+            </div>
+            <div class="hero-foto">
+                <!-- Onda do topo: no site de Ortodontia aqui ficava o fio com bráquete. Mesma posição, cores e luz, sem aparelho:
+                     duas linhas que lembram o ar e três bolhas que sobem. Para mudar a curva, edite o atributo d dos caminhos. -->
+                <svg class="hero-onda" viewBox="0 0 600 120" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="ho-grad" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stop-color="#16AD8E" stop-opacity=".35"/>
+                            <stop offset=".3" stop-color="#16AD8E"/>
+                            <stop offset=".5" stop-color="#8FE3CE"/>
+                            <stop offset=".7" stop-color="#16AD8E"/>
+                            <stop offset="1" stop-color="#16AD8E" stop-opacity=".35"/>
+                        </linearGradient>
+                    </defs>
+                    <path class="ho-halo" d="M0 30 C 120 -5, 200 95, 300 60 S 480 0, 600 34"/>
+                    <path class="ho-borda" d="M0 30 C 120 -5, 200 95, 300 60 S 480 0, 600 34"/>
+                    <path class="ho-base" d="M0 30 C 120 -5, 200 95, 300 60 S 480 0, 600 34"/>
+                    <path class="ho-fina" d="M0 47 C 120 12, 200 112, 300 77 S 480 17, 600 51"/>
+                    <path class="ho-luz" pathLength="1" d="M0 30 C 120 -5, 200 95, 300 60 S 480 0, 600 34"/>
+                    <circle class="ho-bolha" cx="290" cy="46" r="4"/>
+                    <circle class="ho-bolha b2" cx="309" cy="42" r="3"/>
+                    <circle class="ho-bolha b3" cx="299" cy="36" r="2.4"/>
+                </svg>
+                <div class="hero-moldura">
+                    <img src="assets/profissional/dra-nayane-topo-900.webp" srcset="assets/profissional/dra-nayane-topo-560.webp 560w, assets/profissional/dra-nayane-topo-900.webp 900w" sizes="(min-width: 1024px) 460px, 86vw" width="900" height="1125" alt="Dra. Nayane Moreno, de blazer rosa claro, sorrindo">
+                </div>
+                <div class="cartao-credencial">
+                    <strong>Dra. Nayane Moreno</strong>
+                    <span>Cirurgiã-Dentista · CRO-SE 2301</span>
+                </div>
+                <!-- Números: 15 anos de Odontologia (fato) e o primeiro curso de Miofuncional, em 2019 (a validar, ver o marcador ao lado).
+                     O segundo conta de 2009 a 2019 para não começar do zero. -->
+                <div class="hero-numeros">
+                    <aside><strong data-contar="15" data-inicio="0" data-prefixo="+">+15</strong><small>Anos de Odontologia</small></aside>
+                    <aside><strong data-contar="2019" data-inicio="2009">2019</strong><small>1º curso de Miofuncional</small></aside>
                 </div>
             </div>
-        </section>
+        </div>
 
-        <!-- 2. Sinais -->
-        <section class="secao" id="sinais" aria-labelledby="t-sinais">
-            <div class="container">
-                <p class="rotulo">Para quem é</p>
-                <h2 id="t-sinais">Sinais que merecem <em>uma avaliação</em></h2>
-                <p class="intro">Alguns hábitos do dia a dia podem estar ligados à respiração, à posição da língua e à mastigação. <span class="chip chip-validar">A VALIDAR</span> a lista abaixo e a linguagem, com a Dra. Nayane.</p>
-                <ul class="grade-cartoes">
-                    <li class="cartao"><span class="chip chip-validar">A VALIDAR</span><h3>Respirar pela boca</h3><p class="pendente">[PENDENTE: descrição em palavras simples]</p></li>
-                    <li class="cartao"><span class="chip chip-validar">A VALIDAR</span><h3>Ronco</h3><p class="pendente">[PENDENTE: descrição, com a ressalva de avaliação médica]</p></li>
-                    <li class="cartao"><span class="chip chip-validar">A VALIDAR</span><h3>Ranger os dentes</h3><p class="pendente">[PENDENTE: descrição em palavras simples]</p></li>
-                    <li class="cartao"><span class="chip chip-validar">A VALIDAR</span><h3>Sono agitado</h3><p class="pendente">[PENDENTE: descrição, com a ressalva de avaliação médica]</p></li>
-                    <li class="cartao"><span class="chip chip-validar">A VALIDAR</span><h3>Atraso na troca dos dentes</h3><p class="pendente">[PENDENTE: descrição em palavras simples]</p></li>
-                    <li class="cartao"><span class="chip chip-validar">A VALIDAR</span><h3>Dificuldade para mastigar</h3><p class="pendente">[PENDENTE: descrição em palavras simples]</p></li>
+        <div class="container">
+            <div class="faixa-wrap">
+                <!-- Fio turquesa contínuo atrás dos 3 cartões (só no computador), passando pelo centro dos ícones (x = 200, 600 e 1000). -->
+                <svg class="faixa-fio-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+                    <defs>
+                        <linearGradient id="fio-gradiente" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#16AD8E" stop-opacity=".35"/>
+                            <stop offset="30%" stop-color="#16AD8E" stop-opacity="1"/>
+                            <stop offset="70%" stop-color="#16AD8E" stop-opacity="1"/>
+                            <stop offset="100%" stop-color="#16AD8E" stop-opacity=".35"/>
+                        </linearGradient>
+                        <filter id="fio-brilho" x="-30%" y="-100%" width="160%" height="300%"><feGaussianBlur stdDeviation="4"/></filter>
+                    </defs>
+                </svg>
+                <svg class="faixa-fio fio-6" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                    <path class="fio-sombra" d="M 0 63 C 33.3 66.7 133.3 77.8 200 85 C 266.7 92.2 333.3 106.0 400 106 C 466.7 106.0 533.3 92.0 600 85 C 666.7 78.0 733.3 64.0 800 64 C 866.7 64.0 933.3 78.0 1000 85 C 1066.7 92.0 1166.7 102.5 1200 106"/>
+                    <path class="fio-linha" d="M 0 63 C 33.3 66.7 133.3 77.8 200 85 C 266.7 92.2 333.3 106.0 400 106 C 466.7 106.0 533.3 92.0 600 85 C 666.7 78.0 733.3 64.0 800 64 C 866.7 64.0 933.3 78.0 1000 85 C 1066.7 92.0 1166.7 102.5 1200 106"/>
+                    <path class="fio-luz" pathLength="1000" d="M 0 63 C 33.3 66.7 133.3 77.8 200 85 C 266.7 92.2 333.3 106.0 400 106 C 466.7 106.0 533.3 92.0 600 85 C 666.7 78.0 733.3 64.0 800 64 C 866.7 64.0 933.3 78.0 1000 85 C 1066.7 92.0 1166.7 102.5 1200 106"/>
+                </svg>
+                <!-- Cada cartão é um atalho: o .faixa-link cobre o cartão inteiro e leva ao bloco do assunto. -->
+                <ul class="faixa" aria-label="Atalhos da página">
+                    <li><span class="faixa-icone"><svg aria-hidden="true"><use href="#i-respira"/></svg></span><div><strong>Sinais para observar</strong><small>Respiração, sono, dentes e postura</small></div><a class="faixa-link" href="#sinais" aria-label="Ver os sinais para observar"></a></li>
+                    <li><span class="faixa-icone"><svg aria-hidden="true"><use href="#i-prancheta-ok"/></svg></span><div><strong>Como é a avaliação</strong><small>O passo a passo da primeira consulta</small></div><a class="faixa-link" href="#como-funciona" aria-label="Ver como é a avaliação"></a></li>
+                    <li><span class="faixa-icone"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></span><div><strong>Conte com a gente</strong><small>Dúvidas pelo WhatsApp</small></div><a class="faixa-link" href="#duvidas" aria-label="Ver as dúvidas frequentes"></a></li>
                 </ul>
-                <p class="nota">Ronco e sono: o site não promete tratamento nem diagnóstico. Quando necessário, a avaliação médica faz parte do caminho.</p>
-            </div>
-        </section>
-
-        <!-- 3. Avaliação (protocolo) -->
-        <section class="secao secao-clara" id="avaliacao" aria-labelledby="t-avaliacao">
-            <div class="container">
-                <p class="rotulo">Como funciona</p>
-                <h2 id="t-avaliacao">Como é a <em>avaliação</em></h2>
-                <p class="intro">O protocolo de avaliação será descrito com as palavras da Dra. <span class="chip chip-pendente">PENDENTE</span> confirmar etapas, duração e o que a consulta inclui.</p>
-                <ol class="passos">
-                    <li><span class="passo-n">1</span><div><h3>Conversa e histórico</h3><p class="pendente">[PENDENTE: o que a Dra. pergunta e observa]</p></div></li>
-                    <li><span class="passo-n">2</span><div><h3>Avaliação das funções</h3><p><span class="chip chip-validar">A VALIDAR</span> Respiração, língua, mastigação e postura. <span class="pendente-linha">[PENDENTE: quais testes, em linguagem simples]</span></p></div></li>
-                    <li><span class="passo-n">3</span><div><h3>Exames e registros</h3><p><span class="chip chip-validar">A VALIDAR</span> Fotos e radiografias, quando indicado. <span class="pendente-linha">[PENDENTE: confirmar]</span></p></div></li>
-                    <li><span class="passo-n">4</span><div><h3>Explicação do plano</h3><p class="pendente">[PENDENTE: como a Dra. apresenta o caminho para a família, sem prometer resultado nem prazo]</p></div></li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- 4. O que o tratamento inclui -->
-        <section class="secao" id="tratamento" aria-labelledby="t-tratamento">
-            <div class="container estreito">
-                <p class="rotulo">O tratamento</p>
-                <h2 id="t-tratamento">O que o tratamento <em>inclui</em></h2>
-                <div class="bloco-pendente">
-                    <p><span class="chip chip-pendente">PENDENTE</span> Esta seção só será escrita depois que a Dra. responder:</p>
-                    <ul>
-                        <li>o que é o tratamento no consultório, em uma frase simples;</li>
-                        <li>quais são as etapas e o que a família faz em casa;</li>
-                        <li>quem trabalha em conjunto (fono, fisioterapia respiratória, otorrino) e se pode ser citado;</li>
-                        <li>o papel da Myobrace, como ferramenta e nunca como destaque;</li>
-                        <li>a faixa de idade atendida.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. Sobre -->
-        <section class="secao secao-clara" id="sobre" aria-labelledby="t-sobre">
-            <div class="container sobre-grade">
-                <img class="sobre-foto" src="assets/profissional/dra-nayane-sobre.webp" width="720" height="900" loading="lazy" alt="Retrato da Dra. Nayane Moreno em estúdio">
-                <div>
-                    <p class="rotulo">Sobre</p>
-                    <h2 id="t-sobre">Dra. Nayane <em>Moreno</em></h2>
-                    <ul class="fatos">
-                        <li>Cirurgiã-Dentista · <strong>CRO-SE 2301</strong></li>
-                        <li>Formada em Odontologia pela Faculdade São Leopoldo Mandic, São Paulo, em 2011</li>
-                        <li>15 anos de profissão</li>
-                    </ul>
-                    <p class="pendente">[PENDENTE: formação e cursos em Miofuncional — enviar diploma e certificados]</p>
-                    <p class="pendente">[PENDENTE: texto de apresentação, nas palavras da Dra., sem comparar com outros profissionais]</p>
-                    <p class="pendente">[PENDENTE: título registrado no CRO-SE; a palavra "especialista" só entra depois dessa conferência]</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. Consultório -->
-        <section class="secao" id="consultorio" aria-labelledby="t-consultorio">
-            <div class="container">
-                <p class="rotulo">Consultório</p>
-                <h2 id="t-consultorio">Um espaço pensado para <em>acolher</em></h2>
-                <div class="galeria">
-                    <img src="assets/consultorio/consultorio-01.webp" width="1280" height="960" loading="lazy" alt="Sala de atendimento com cadeira odontológica, jardim interno ao fundo e elementos lúdicos">
-                    <img src="assets/consultorio/consultorio-02.webp" width="960" height="1280" loading="lazy" alt="Ambiente do consultório">
-                    <img src="assets/consultorio/consultorio-03.webp" width="960" height="1280" loading="lazy" alt="Outro ambiente do consultório">
-                </div>
-                <p class="pendente">[PENDENTE: confirmar que o espaço lúdico existe no consultório atual; confirmar endereço e horário]</p>
-            </div>
-        </section>
-
-        <!-- 7. Convênios (condicional) -->
-        <section class="secao secao-clara" id="convenios" aria-labelledby="t-convenios">
-            <div class="container estreito">
-                <h2 id="t-convenios">Convênios</h2>
-                <div class="bloco-pendente">
-                    <p><span class="chip chip-pendente">PENDENTE</span> Esta seção só existe se o convênio cobrir este tratamento. Hoje não sabemos; é pergunta para a Dra. Se não cobrir, a seção sai e o formulário não pergunta sobre plano.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- 8. Perguntas frequentes -->
-        <section class="secao" id="perguntas" aria-labelledby="t-perguntas">
-            <div class="container estreito">
-                <p class="rotulo">Dúvidas</p>
-                <h2 id="t-perguntas">Perguntas <em>frequentes</em></h2>
-                <div class="faq">
-                    <details><summary>A partir de que idade o tratamento é indicado?</summary><p class="pendente">[PENDENTE: faixa de idade — a Dra. deu respostas diferentes (5–10, 5–12 e 6–12 anos)]</p></details>
-                    <details><summary>Como é a primeira consulta?</summary><p class="pendente">[PENDENTE: duração e o que inclui]</p></details>
-                    <details><summary>O que eu preciso fazer em casa?</summary><p class="pendente">[PENDENTE: exercícios e acompanhamento; confirmar o aplicativo e se pode ser citado]</p></details>
-                    <details><summary>Quanto custa?</summary><p>Valores e condições são informados no atendimento pelo WhatsApp.</p></details>
-                    <details><summary>Ronco e problemas de sono precisam de médico?</summary><p>Quando necessário, a avaliação médica faz parte do caminho. O consultório não promete tratamento nem diagnóstico de ronco e apneia. <span class="pendente-linha">[PENDENTE: texto final com a Dra.]</span></p></details>
-                </div>
-            </div>
-        </section>
-
-        <!-- 9. Chamada final -->
-        <section class="chamada" aria-labelledby="t-chamada">
-            <div class="container estreito centro">
-                <h2 id="t-chamada">Vamos conversar sobre <em>o seu caso?</em></h2>
-                <p class="pendente pendente-claro">[PENDENTE: frase final aprovada pela Dra.]</p>
-                <a class="botao botao-claro" href="#whatsapp-pendente" data-wa data-wa-origin="cta_final">Agendar a avaliação pelo WhatsApp</a>
-            </div>
-        </section>
-    </main>
-
-    <footer class="rodape">
-        <div class="container rodape-grade">
-            <div>
-                <p class="rodape-nome">Dra. Nayane Moreno</p>
-                <p>Cirurgiã-Dentista · CRO-SE 2301</p>
-            </div>
-            <div>
-                <p class="pendente pendente-claro">[PENDENTE: endereço, horário e WhatsApp — confirmar se são os mesmos do outro site]</p>
-            </div>
-            <div>
-                <p class="pendente pendente-claro">[PENDENTE: política de privacidade e preferências de cookies]</p>
             </div>
         </div>
-    </footer>
+    </section>
+
+    <!-- =========================== SINAIS =========================== -->
+    <!-- Base: o bloco "Situações" da Ortodontia. O topo do cartão leva um ícone (e não foto): imagens de crianças só com autorização escrita. -->
+    <section class="secao" id="sinais" aria-labelledby="sinais-titulo">
+        <div class="container">
+            <header class="cabeca centro">
+                <span class="rotulo">Sinais para observar</span>
+                <h2 id="sinais-titulo">Seu filho faz <em>alguma destas coisas?</em></h2>
+                <p>Se algum destes sinais faz parte da rotina da criança, vale uma avaliação.</p>
+                <span class="pend pend-validar pend-bloco">A validar: a lista de sinais veio das respostas da Dra. no questionário de Ortodontia. Ela confirma os sinais e as palavras.</span>
+            </header>
+            <ul class="sinais">
+                <li class="revelar">
+                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-boca-aberta"/></svg></div>
+                    <div class="sinal-texto"><h3>Dorme de boca aberta</h3><p>A boca fica aberta durante o sono e, às vezes, também durante o dia.</p></div>
+                </li>
+                <li class="revelar">
+                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-ronco"/></svg></div>
+                    <div class="sinal-texto"><h3>Ronca</h3><p>Faz barulho ao respirar dormindo, com frequência.</p></div>
+                </li>
+                <li class="revelar">
+                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-ranger"/></svg></div>
+                    <div class="sinal-texto"><h3>Range os dentes</h3><p>Range ou aperta os dentes, principalmente à noite.</p></div>
+                </li>
+                <li class="revelar">
+                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-sono"/></svg></div>
+                    <div class="sinal-texto"><h3>Sono agitado</h3><p>Mexe muito na cama e parece não descansar à noite.</p></div>
+                </li>
+                <li class="revelar">
+                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-dente"/></svg></div>
+                    <div class="sinal-texto"><h3>Atraso na troca dos dentes</h3><p>Os dentes de leite demoram a cair ou os permanentes demoram a nascer.</p></div>
+                </li>
+                <li class="revelar">
+                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-postura"/></svg></div>
+                    <div class="sinal-texto"><h3>Postura</h3><p>Cabeça projetada para a frente ou ombros caídos no dia a dia.</p></div>
+                </li>
+            </ul>
+            <div class="sinais-nota">
+                <svg aria-hidden="true"><use href="#i-info"/></svg>
+                <p><strong>Ronco e sono agitado:</strong> o consultório não faz diagnóstico de ronco nem de apneia. Quando necessário, a avaliação médica com o otorrino faz parte do caminho.</p>
+            </div>
+            <div class="nota-centro">
+                <p>Só a avaliação mostra o que está por trás de cada sinal.</p>
+                <a class="botao botao-destaque" href="#" data-wa data-wa-origin="sinais"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação pelo WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================== MITOS =========================== -->
+    <!-- Bloco novo. As três frases são da Dra. (respostas ao questionário); as respostas foram escritas para a prévia. -->
+    <section class="secao secao-areia" id="mitos" aria-labelledby="mitos-titulo">
+        <div class="container">
+            <header class="cabeca centro">
+                <span class="rotulo">Mitos comuns</span>
+                <h2 id="mitos-titulo">Frases que a Dra. Nayane <em>ouve no consultório</em></h2>
+                <p>E o que vale saber sobre cada uma.</p>
+                <span class="pend pend-validar pend-bloco">A validar: as frases são da Dra.; as respostas foram escritas para a prévia e ela confirma.</span>
+            </header>
+            <ul class="mitos">
+                <li class="mito revelar">
+                    <div class="mito-frase"><span class="mito-tag">Você já ouviu?</span><h3>“Dente torto é só genética.”</h3></div>
+                    <div class="mito-resposta">
+                        <p class="mito-rotulo"><svg aria-hidden="true"><use href="#i-lampada"/></svg>O que vale saber</p>
+                        <p>A genética conta, mas não é tudo. A forma de respirar, a posição da língua e a mastigação também acompanham o crescimento do rosto e dos dentes. A avaliação mostra o que pesa em cada caso.</p>
+                    </div>
+                </li>
+                <li class="mito revelar">
+                    <div class="mito-frase"><span class="mito-tag">Você já ouviu?</span><h3>“Criança que ronca dorme como um anjinho.”</h3></div>
+                    <div class="mito-resposta">
+                        <p class="mito-rotulo"><svg aria-hidden="true"><use href="#i-lampada"/></svg>O que vale saber</p>
+                        <p>Ronco frequente merece atenção. Na avaliação, a Dra. observa a respiração e, quando necessário, orienta a família a procurar a avaliação médica com o otorrino.</p>
+                    </div>
+                </li>
+                <li class="mito revelar">
+                    <div class="mito-frase"><span class="mito-tag">Você já ouviu?</span><h3>“Quando os dentes permanentes nascerem, tudo se ajeita.”</h3></div>
+                    <div class="mito-resposta">
+                        <p class="mito-rotulo"><svg aria-hidden="true"><use href="#i-lampada"/></svg>O que vale saber</p>
+                        <p>Nem sempre. Acompanhar a fase da troca dos dentes ajuda a perceber cedo os hábitos que atrapalham. A avaliação mostra se é caso de acompanhar ou de começar algum cuidado.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- =========================== COMO FUNCIONA (avaliação) ===========================
+         Linha do tempo herdada da Ortodontia: etapas alternando esquerda/direita (no celular, todas à direita da linha). -->
+    <section class="secao secao-passos" id="como-funciona" aria-labelledby="como-titulo">
+        <div class="container">
+            <header class="cabeca centro">
+                <span class="rotulo">Passo a passo</span>
+                <h2 id="como-titulo">Como é a <em>avaliação miofuncional</em></h2>
+                <p>Do primeiro contato ao acompanhamento, a família sabe o que vem a seguir.</p>
+            </header>
+            <ol class="passos revelar">
+                <li class="passo revelar">
+                    <div class="passo-cartao"><span class="passo-num" aria-hidden="true">01</span><div class="passo-texto"><h3><span class="sr">Etapa 1: </span>Contato pelo WhatsApp</h3><p>Você conta o que tem percebido na criança, tira as primeiras dúvidas e agenda a avaliação.</p></div></div>
+                    <span class="passo-icone" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></span>
+                </li>
+                <li class="passo revelar">
+                    <div class="passo-cartao"><span class="passo-num" aria-hidden="true">02</span><div class="passo-texto"><h3><span class="sr">Etapa 2: </span>Avaliação</h3><p>A Dra. Nayane observa a respiração, a posição da língua, a mastigação, a postura e o sono, com testes simples no consultório.</p></div></div>
+                    <span class="passo-icone" aria-hidden="true"><svg><use href="#i-search"/></svg></span>
+                </li>
+                <li class="passo revelar">
+                    <div class="passo-cartao"><span class="passo-num" aria-hidden="true">03</span><div class="passo-texto"><h3><span class="sr">Etapa 3: </span>Conversa com a família</h3><p>A Dra. explica o que encontrou e qual caminho faz sentido para o caso, sem indicar tratamento que não seja necessário.</p></div></div>
+                    <span class="passo-icone" aria-hidden="true"><svg><use href="#i-prancheta"/></svg></span>
+                </li>
+                <li class="passo revelar">
+                    <div class="passo-cartao"><span class="passo-num" aria-hidden="true">04</span><div class="passo-texto"><h3><span class="sr">Etapa 4: </span>Exercícios e acompanhamento</h3><p>Quando há tratamento, ele combina consultas e exercícios em casa, com o apoio de um aplicativo, e dúvidas pelo WhatsApp.</p></div></div>
+                    <span class="passo-icone" aria-hidden="true"><svg><use href="#i-chat-pontos"/></svg></span>
+                </li>
+            </ol>
+            <div class="nota-centro">
+                <span class="pend pend-validar pend-bloco">A validar: testes da avaliação e o aplicativo de exercícios (nome e se pode ser citado).</span>
+                <span class="pend pend-bloco">[PENDENTE: duração da primeira consulta e se ela inclui exames]</span>
+            </div>
+            <figure class="citacao revelar">
+                <img class="citacao-foto" src="assets/profissional/dra-nayane-citacao.webp" width="560" height="700" loading="lazy" alt="Dra. Nayane Moreno sorrindo, de blazer rosa claro e blusa branca">
+                <div class="citacao-corpo">
+                    <blockquote><p>Eu avalio e somente indico tratamento em casos que <em>realmente o paciente necessite.</em></p></blockquote>
+                    <figcaption><strong>Dra. Nayane Moreno</strong><small>Cirurgiã-Dentista · CRO-SE 2301</small></figcaption>
+                    <span class="pend pend-validar">A validar: frase da Dra. no questionário de Ortodontia. Ela confirma se vale também aqui.</span>
+                </div>
+            </figure>
+            <div class="nota-centro">
+                <a class="botao botao-destaque" href="#" data-wa data-wa-origin="como_funciona"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação pelo WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================== ETAPAS DO TRATAMENTO ===========================
+         Base: o bloco "Tipos de aparelho" da Ortodontia (mesmo fundo, mesmos cartões e o do meio em verde profundo).
+         No lugar da foto, um painel com o número da etapa e um ícone. A Myobrace aparece só como ferramenta. -->
+    <section class="secao secao-menta secao-etapas" id="etapas" aria-labelledby="etapas-titulo">
+        <div class="container">
+            <header class="cabeca centro">
+                <span class="rotulo">O tratamento</span>
+                <h2 id="etapas-titulo">Um protocolo <em>em três etapas</em></h2>
+                <p>Cada etapa trabalha uma função. A ordem, o ritmo e a duração dependem da avaliação de cada criança.</p>
+            </header>
+
+            <div class="etapas">
+                <article class="etapa revelar">
+                    <div class="etapa-arte"><span class="etapa-num">ETAPA 01</span><svg aria-hidden="true"><use href="#i-respira"/></svg></div>
+                    <span class="etapa-tag">Respiração</span>
+                    <h3>Reeducação respiratória</h3>
+                    <p>Exercícios para a criança respirar pelo nariz, acordada e durante o sono.</p>
+                </article>
+
+                <article class="etapa etapa-destaque revelar">
+                    <!-- Três riscos de brilho (decorativos) no canto do cartão do meio. -->
+                    <svg class="etapa-brilho" viewBox="0 0 72 62" fill="none" aria-hidden="true">
+                        <path d="M15 25 L15 7" stroke="#16AD8E" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M36 25 L45 9" stroke="#16AD8E" stroke-width="5" stroke-linecap="round"/>
+                        <path d="M52 39 L66 29" stroke="#16AD8E" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                    <div class="etapa-arte"><span class="etapa-num">ETAPA 02</span><svg aria-hidden="true"><use href="#i-lingua"/></svg></div>
+                    <span class="etapa-tag">Língua e arcada</span>
+                    <h3>Postura da língua e desenvolvimento da arcada</h3>
+                    <p>Exercícios para a língua encontrar a posição de repouso e para acompanhar o crescimento da arcada.</p>
+                    <ul class="lista-check">
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg>Quando indicado, aparelho miofuncional removível</li>
+                        <li><svg aria-hidden="true"><use href="#i-check"/></svg>A Dra. Nayane é credenciada Myobrace</li>
+                    </ul>
+                </article>
+
+                <article class="etapa revelar">
+                    <div class="etapa-arte"><span class="etapa-num">ETAPA 03</span><svg aria-hidden="true"><use href="#i-arcada"/></svg></div>
+                    <span class="etapa-tag">Deglutição</span>
+                    <h3>Deglutição e alinhamento</h3>
+                    <p>Ajuste da forma de engolir e acompanhamento do alinhamento dos dentes, com uma fase de contenção no fim.</p>
+                </article>
+            </div>
+            <p class="nota-pequena">A indicação de cada etapa, a duração e a frequência das consultas dependem da avaliação de cada caso.</p>
+            <div class="nota-centro">
+                <span class="pend pend-validar pend-bloco">A validar: as três etapas, o aparelho removível e a citação da Myobrace (credenciamento informado pela Dra.).</span>
+                <span class="pend pend-bloco">[PENDENTE: imagens do tratamento, só com autorização]</span>
+                <p>Quer entender se o seu filho precisa de alguma dessas etapas?</p>
+                <a class="botao botao-destaque" href="#" data-wa data-wa-origin="etapas"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação pelo WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================== TRABALHO EM EQUIPE =========================== -->
+    <!-- Bloco novo, em fundo escuro (.secao-escura, que já existia no CSS da Ortodontia). É também a forma certa de falar de
+         ronco e sono: o site não promete tratamento e diz que a avaliação médica faz parte quando necessário. -->
+    <section class="secao secao-escura" id="equipe" aria-labelledby="equipe-titulo">
+        <div class="container">
+            <header class="cabeca centro">
+                <span class="rotulo">Trabalho em conjunto</span>
+                <h2 id="equipe-titulo">Quando o caso pede, <em>outros profissionais entram junto</em></h2>
+                <p>Respiração e sono envolvem mais de uma área. Quando necessário, a Dra. Nayane trabalha em parceria com:</p>
+            </header>
+            <ul class="equipe">
+                <li class="revelar"><span class="equipe-icone"><svg aria-hidden="true"><use href="#i-fala"/></svg></span><div><h3>Fonoaudiologia</h3><p>Acompanha a fala, a deglutição e os exercícios de língua quando o caso precisa.</p></div></li>
+                <li class="revelar"><span class="equipe-icone"><svg aria-hidden="true"><use href="#i-pulmao"/></svg></span><div><h3>Fisioterapia respiratória</h3><p>Ajuda no trabalho da respiração quando o caso precisa.</p></div></li>
+                <li class="revelar"><span class="equipe-icone"><svg aria-hidden="true"><use href="#i-ouvido"/></svg></span><div><h3>Otorrinolaringologia</h3><p>Avaliação médica do nariz, da garganta e do sono, quando necessário.</p></div></li>
+            </ul>
+            <p class="equipe-nota">O consultório não faz diagnóstico de ronco nem de apneia: quando há suspeita, a família é orientada a procurar a avaliação médica.<br>
+                <span class="pend">[PENDENTE: como descrever cada parceria e se os nomes dos profissionais podem aparecer]</span></p>
+        </div>
+    </section>
+
+    <!-- =========================== SOBRE =========================== -->
+    <!-- Só entra o que vale para os dois sites (CRO, 15 anos, graduação) e o que a Dra. informou sobre a Miofuncional (a validar).
+         A história do aparelho na infância é da Ortodontia e não entra aqui. -->
+    <section class="secao secao-areia" id="sobre" aria-labelledby="sobre-titulo">
+        <div class="container sobre">
+            <div class="sobre-foto revelar">
+                <img src="assets/profissional/dra-nayane-sobre.webp" width="720" height="900" loading="lazy" alt="Retrato da Dra. Nayane Moreno sorrindo, de blazer rosa claro e blusa branca">
+                <span class="sobre-selo">CRO-SE 2301</span>
+            </div>
+            <div class="sobre-texto">
+                <span class="rotulo">Quem cuida do seu filho</span>
+                <h2 id="sobre-titulo">Prazer, <em>Dra. Nayane Moreno</em></h2>
+                <p>Cirurgiã-dentista há 15 anos, formada pela Faculdade São Leopoldo Mandic, em São Paulo.</p>
+                <p>Fez cursos de Odontologia Miofuncional em 2019 e em 2023 e é credenciada Myobrace.</p>
+                <span class="pend pend-validar pend-bloco">A validar: cursos e credenciamento (enviar os certificados). A palavra "especialista" só entra depois de conferir o registro no CRO-SE.</span>
+                <span class="pend pend-bloco">[PENDENTE: apresentação nas palavras da Dra.: por que se dedica à Miofuncional e como é o atendimento às crianças]</span>
+                <ul class="credenciais">
+                    <li><strong>15 anos</strong><span>de Odontologia</span></li>
+                    <li><strong>São Leopoldo Mandic</strong><span>Graduação, 2011</span></li>
+                    <li><strong>Miofuncional</strong><span>Cursos em 2019 e 2023</span></li>
+                    <li><strong>CRO-SE 2301</strong><span>Cirurgiã-Dentista</span></li>
+                </ul>
+                <a class="botao botao-destaque" href="#" data-wa data-wa-origin="sobre"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação com a Dra. Nayane</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================== CONSULTÓRIO =========================== -->
+    <!-- Mesmo consultório e mesmas fotos do site de Ortodontia (nenhum paciente aparece). As fotos do espaço de brincar entram
+         quando chegarem: acrescente uma <figure> por foto no trilho (WebP, dimensões declaradas). -->
+    <section class="secao" id="consultorio" aria-labelledby="consultorio-titulo">
+        <div class="container consultorio">
+            <div class="consultorio-texto">
+                <span class="rotulo">Consultório</span>
+                <h2 id="consultorio-titulo">Um espaço <em>preparado para receber a família</em></h2>
+                <p>Ambiente claro e climatizado, no bairro São José, em Aracaju.</p>
+                <span class="pend pend-bloco">[PENDENTE: fotos do espaço de brincar (escalada, basquete, futebol e lousa), sem crianças ou com autorização]</span>
+                <ul class="info">
+                    <li><svg aria-hidden="true"><use href="#i-pin"/></svg><div><strong>Endereço</strong><span>Rua Senador Rollemberg, 562 · São José<br>Aracaju – SE · CEP 49015-120</span></div></li>
+                    <li><svg aria-hidden="true"><use href="#i-clock"/></svg><div><strong>Horário</strong><span>Segunda a sexta, das 8h às 12h e das 14h às 17h</span></div></li>
+                    <li><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><div><strong>Agendamento</strong><span>WhatsApp (79) 99945-2813</span></div></li>
+                </ul>
+                <span class="pend pend-bloco">[PENDENTE: confirmar se este site usa o mesmo WhatsApp do consultório]</span>
+                <a class="botao botao-destaque" href="#" data-wa data-wa-origin="consultorio"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação pelo WhatsApp</a>
+            </div>
+            <div class="galeria revelar" aria-roledescription="carrossel" aria-label="Fotos do consultório">
+                <div class="galeria-janela">
+                    <div class="galeria-trilho" tabindex="0">
+                        <figure><img src="assets/consultorio/consultorio-01.webp" width="1280" height="960" loading="lazy" alt="Consultório com cadeira odontológica ao lado de uma janela com jardim"></figure>
+                        <figure><img src="assets/consultorio/consultorio-02.webp" width="960" height="1280" loading="lazy" alt="Mesa de atendimento com luminária e, ao fundo, o consultório"></figure>
+                        <figure><img src="assets/consultorio/consultorio-03.webp" width="960" height="1280" loading="lazy" alt="Visão geral do consultório, com cadeira odontológica e paredes verde-claras"></figure>
+                        <figure><img src="assets/consultorio/consultorio-04.webp" width="960" height="1280" loading="lazy" alt="Mesa de atendimento e cadeira odontológica junto à janela"></figure>
+                        <figure><img src="assets/consultorio/consultorio-05.webp" width="1280" height="960" loading="lazy" alt="Cadeira odontológica com bancada azul-clara"></figure>
+                    </div>
+                    <button type="button" class="galeria-seta galeria-ant" data-dir="-1" aria-label="Foto anterior"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                    <button type="button" class="galeria-seta galeria-prox" data-dir="1" aria-label="Próxima foto"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
+                </div>
+                <div class="galeria-controles">
+                    <span class="galeria-contador" aria-live="polite">1 / 5</span>
+                    <div class="galeria-pontos" aria-hidden="true"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização (herdada da Ortodontia): painel claro com cantos em verde-escuro e dois cartões escuros.
+         No canto, a onda turquesa no lugar do fio com bráquete. Ela "se desenha" quando o bloco aparece. -->
+    <section class="local-secao" aria-labelledby="local-titulo">
+        <div class="container">
+            <div class="local revelar">
+                <svg class="local-fio" viewBox="0 0 1000 220" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="onda-local" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop offset="0" stop-color="#16AD8E" stop-opacity=".2"/>
+                            <stop offset=".35" stop-color="#16AD8E" stop-opacity=".85"/>
+                            <stop offset=".65" stop-color="#8FE3CE"/>
+                            <stop offset="1" stop-color="#0F7A64"/>
+                        </linearGradient>
+                    </defs>
+                    <g class="fio-linhas">
+                        <path class="fio-halo" pathLength="1" d="M0 200 C 170 40, 350 25, 510 100 S 790 160, 1000 -6"/>
+                        <path class="fio-base" pathLength="1" d="M0 200 C 170 40, 350 25, 510 100 S 790 160, 1000 -6"/>
+                        <path class="fio-reflexo" pathLength="1" d="M0 198.5 C 170 38.5, 350 23.5, 510 98.5 S 790 158.5, 1000 -7.5"/>
+                    </g>
+                </svg>
+                <h2 id="local-titulo">Estamos no bairro <em>São José</em>, em Aracaju</h2>
+                <div class="local-cartoes">
+                    <a class="local-cartao" href="https://www.google.com/maps/place/Dra.+Nayane+Moreno+Dentista+-+Consult%C3%B3rio+Odontol%C3%B3gico+em+Aracaju/@-10.919549,-37.0539782,17z/data=!3m1!4b1!4m6!3m5!1s0x71ab3a88184b0cb:0xc2eadc6f48c56f93!8m2!3d-10.9195543!4d-37.0513979!16s%2Fg%2F11lfg9tw98" target="_blank" rel="noopener">
+                        <span class="local-icone"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+                        <div class="local-texto">
+                            <h3>Endereço</h3>
+                            <p>Rua Senador Rollemberg, 562<br>São José<br>Aracaju/SE, CEP 49015-120</p>
+                        </div>
+                    </a>
+                    <a class="local-cartao" href="#" data-wa data-wa-origin="horario">
+                        <span class="local-icone"><svg aria-hidden="true"><use href="#i-clock"/></svg></span>
+                        <div class="local-texto">
+                            <h3>Atendimento</h3>
+                            <ul class="local-horarios">
+                                <li>Seg - Sex: 08:00 às 12:00</li>
+                                <li>Seg - Sex: 14:00 às 17:00</li>
+                                <li class="local-fechado">Sábados e domingos: fechado</li>
+                            </ul>
+                        </div>
+                    </a>
+                </div>
+                <p class="local-nota">* Consultas com agendamento prévio pelo WhatsApp (79) 99945-2813.</p>
+                <a class="local-botao" href="https://www.google.com/maps/place/Dra.+Nayane+Moreno+Dentista+-+Consult%C3%B3rio+Odontol%C3%B3gico+em+Aracaju/@-10.919549,-37.0539782,17z/data=!3m1!4b1!4m6!3m5!1s0x71ab3a88184b0cb:0xc2eadc6f48c56f93!8m2!3d-10.9195543!4d-37.0513979!16s%2Fg%2F11lfg9tw98" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-navegar"/></svg><span class="local-botao-divisor" aria-hidden="true"></span>Abrir no Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================== DÚVIDAS =========================== -->
+    <section class="secao secao-menta" id="duvidas" aria-labelledby="duvidas-titulo">
+        <div class="container duvidas">
+            <header class="cabeca">
+                <span class="rotulo">Dúvidas frequentes</span>
+                <h2 id="duvidas-titulo">Perguntas <em>frequentes</em>
+                    <svg class="duvidas-brilho" viewBox="0 0 40 58" fill="none" aria-hidden="true"><path d="M12 17 L22 2"/><path d="M15 31 L36 27"/><path d="M9 44 L25 54"/></svg></h2>
+                <p>Não encontrou a sua? Pergunte pelo WhatsApp.</p>
+                <a class="botao botao-destaque" href="#" data-wa data-wa-origin="faq"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Tirar dúvida pelo WhatsApp</a>
+            </header>
+            <div class="faq">
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false">A partir de que idade a avaliação é indicada?<svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                    <div class="faq-resposta"><div><p><span class="pend">[PENDENTE: faixa de idade. A Dra. deu respostas diferentes: 5 a 10, 5 a 12 e 6 a 12 anos]</span></p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false">O que é o tratamento miofuncional?<svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                    <div class="faq-resposta"><div><p>É um protocolo que trabalha as funções da boca e do rosto: a respiração, a posição da língua, a forma de engolir e a mastigação. <span class="pend pend-validar">A validar com a Dra.</span></p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false">O ronco do meu filho tem tratamento no consultório?<svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                    <div class="faq-resposta"><div><p>O consultório não faz diagnóstico de ronco nem de apneia. Na avaliação, a Dra. observa a respiração e, quando necessário, orienta a família a procurar a avaliação médica com o otorrino.</p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false">Meu filho vai precisar usar aparelho?<svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                    <div class="faq-resposta"><div><p>Depende da avaliação. Em alguns casos, o protocolo usa um aparelho miofuncional removível; a indicação é explicada à família depois da consulta. <span class="pend pend-validar">A validar com a Dra.</span></p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false">O que a família faz em casa?<svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                    <div class="faq-resposta"><div><p>Exercícios orientados pela Dra. Nayane, com o apoio de um aplicativo. <span class="pend pend-validar">A validar: nome do aplicativo e se pode ser citado.</span></p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false">Quanto tempo dura o tratamento?<svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                    <div class="faq-resposta"><div><p>Depende de cada criança e é apresentado depois da avaliação. <span class="pend">[PENDENTE: duração média em palavras da Dra., sem prometer prazo]</span></p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false">Atende por convênio?<svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                    <div class="faq-resposta"><div><p><span class="pend">[PENDENTE: se os convênios atendidos no consultório cobrem o tratamento miofuncional]</span></p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false">Quanto custa?<svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                    <div class="faq-resposta"><div><p>O valor depende do plano de cada caso. Os valores e as condições são informados pelo WhatsApp.</p></div></div>
+                </div>
+                <div class="faq-item">
+                    <h3><button type="button" aria-expanded="false">Como agendo a avaliação?<svg aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+                    <div class="faq-resposta"><div><p>Pelo WhatsApp, em qualquer botão desta página. O atendimento é de segunda a sexta, das 8h às 12h e das 14h às 17h.</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================== CHAMADA FINAL =========================== -->
+    <section class="final" aria-labelledby="final-titulo">
+        <div class="container final-caixa">
+            <div class="final-arco"><img src="assets/profissional/dra-nayane-citacao.webp" width="560" height="700" loading="lazy" alt="Dra. Nayane Moreno sorrindo, de blazer rosa claro e blusa branca"></div>
+            <div class="final-texto">
+                <span class="final-rotulo">Avaliação miofuncional</span>
+                <h2 id="final-titulo">Vamos conversar sobre <em>o seu filho?</em></h2>
+                <p>Agende a avaliação com a Dra. Nayane Moreno.</p>
+                <div class="final-acao">
+                    <a class="botao botao-destaque botao-claro" href="#" data-wa data-wa-origin="cta_final"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Agendar avaliação pelo WhatsApp</a>
+                    <!-- Só informações que já estão no site (horário e bairro). Convênio só entra se a Dra. confirmar a cobertura. -->
+                    <ul class="final-info"><li>Seg a sex · 8h às 12h e 14h às 17h</li><li>São José · Aracaju</li></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- =========================== RODAPÉ =========================== -->
+<footer class="rodape">
+    <div class="container rodape-grade">
+        <div class="rodape-marca">
+            <a class="nome-marca" href="#inicio" aria-label="Dra. Nayane Moreno, início">
+                <strong><span class="m1">Nayane</span><span class="m2">Moreno</span></strong>
+                <small>Cirurgiã-Dentista</small>
+            </a>
+            <p>Avaliação e tratamento miofuncional em Aracaju.</p>
+        </div>
+        <div class="rodape-col">
+            <h2>Contato</h2>
+            <a href="#" data-wa data-wa-origin="rodape"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span>(79) 99945-2813</span></a>
+            <a href="https://www.instagram.com/dranayanemoreno/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-insta"/></svg><span>@dranayanemoreno</span></a>
+        </div>
+        <div class="rodape-col">
+            <h2>Localização</h2>
+            <a href="https://www.google.com/maps/place/Dra.+Nayane+Moreno+Dentista+-+Consult%C3%B3rio+Odontol%C3%B3gico+em+Aracaju/@-10.919549,-37.0539782,17z/data=!3m1!4b1!4m6!3m5!1s0x71ab3a88184b0cb:0xc2eadc6f48c56f93!8m2!3d-10.9195543!4d-37.0513979!16s%2Fg%2F11lfg9tw98" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg><span>Rua Senador Rollemberg, 562<br>São José, Aracaju – SE<br>CEP 49015-120</span></a>
+        </div>
+        <div class="rodape-col">
+            <h2>Horário</h2>
+            <p><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Segunda a sexta<br>8h às 12h · 14h às 17h</span></p>
+        </div>
+    </div>
+    <div class="rodape-legal">
+        <div class="container">
+            <p><strong>Dra. Nayane Moreno</strong> · Cirurgiã-Dentista · CRO-SE 2301</p>
+            <p>As informações deste site têm caráter informativo e não substituem a avaliação clínica nem a avaliação médica. A indicação de tratamento depende da avaliação de cada caso.</p>
+            <p>© <span data-ano>2026</span> Dra. Nayane Moreno · <a href="politica-de-privacidade.html">Política de privacidade</a> · <button type="button" class="link-cookies" data-consent-open>Preferências de cookies</button></p>
+        </div>
+    </div>
+</footer>
+
+<a class="flutuante" href="#" data-wa data-wa-origin="botao_flutuante" aria-label="Agendar avaliação pelo WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+
+<!-- PRÉVIA: mostra ou esconde as marcas amarelas e azuis (script.js). Sai antes do lançamento. -->
+<button class="previa-alternar" type="button" aria-pressed="true"><span>ocultar pendências</span></button>
+
+<!-- FORMULÁRIO ANTES DO WHATSAPP (lead-form.js)
+     Todo botão com data-wa abre esta janela. Depois do envio, o WhatsApp abre com a mensagem do botão + as respostas.
+     [PENDENTE: perguntas do Roteiro do site da Miofuncional. Por enquanto: idade, nome e WhatsApp. As faixas de idade
+     são provisórias (a Dra. define a idade atendida) e a pergunta de convênio só volta se a cobertura for confirmada.]
+     data-clarity-mask: o Microsoft Clarity não grava nada do que é digitado aqui. -->
+<div class="lead-modal" id="lead-modal" data-clarity-mask="true" hidden>
+    <div class="lead-fundo" data-lead-fechar></div>
+    <div class="lead-janela" role="dialog" aria-modal="true" aria-labelledby="lead-titulo" aria-describedby="lead-intro">
+        <button class="lead-fechar" type="button" data-lead-fechar aria-label="Fechar formulário"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+
+        <div class="lead-passo" id="lead-passo">
+            <span class="rotulo">Dra. Nayane Moreno</span>
+            <h2 id="lead-titulo">Agende a avaliação pelo <em>WhatsApp</em></h2>
+            <p class="lead-intro" id="lead-intro">Respostas rápidas e a conversa abre no WhatsApp com a mensagem pronta.</p>
+
+            <form class="lead-form" id="lead-form" novalidate>
+                <fieldset class="lead-campo" id="lead-idade">
+                    <legend>Qual a idade de quem vai ser avaliado?</legend>
+                    <div class="lead-escolhas">
+                        <label class="lead-escolha"><input type="radio" name="idade" value="ate_5"><span>Até 5 anos</span></label>
+                        <label class="lead-escolha"><input type="radio" name="idade" value="6_a_12"><span>De 6 a 12 anos</span></label>
+                        <label class="lead-escolha"><input type="radio" name="idade" value="13_ou_mais"><span>13 anos ou mais</span></label>
+                    </div>
+                    <p class="lead-erro" id="lead-idade-erro" hidden>Escolha uma opção.</p>
+                </fieldset>
+
+                <div class="lead-campo">
+                    <label for="lead-nome">Como podemos te chamar?</label>
+                    <input id="lead-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="given-name" maxlength="80" required>
+                    <p class="lead-erro" id="lead-nome-erro" hidden>Escreva seu nome.</p>
+                </div>
+
+                <div class="lead-campo">
+                    <label for="lead-whatsapp">Seu WhatsApp com DDD</label>
+                    <input id="lead-whatsapp" name="whatsapp" type="tel" inputmode="numeric" placeholder="(79) 99999-9999" autocomplete="tel-national" maxlength="15" required>
+                    <p class="lead-erro" id="lead-whatsapp-erro" hidden>Confira o número, com DDD.</p>
+                </div>
+
+                <button class="botao botao-destaque lead-enviar" type="submit"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Continuar no WhatsApp</button>
+                <p class="lead-nota">Você confirma o envio da mensagem no WhatsApp. Suas respostas vão na mensagem para o consultório. <a href="politica-de-privacidade.html">Política de privacidade</a></p>
+            </form>
+        </div>
+
+        <!-- Confirmação: entra no lugar do formulário depois do envio -->
+        <div class="lead-sucesso" id="lead-sucesso" hidden>
+            <span class="lead-sucesso-icone" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
+            <h2 id="lead-sucesso-titulo" tabindex="-1">Tudo certo<span id="lead-sucesso-nome"></span>!</h2>
+            <p class="lead-intro">Abrimos o WhatsApp do consultório com a sua mensagem pronta. <strong>É só tocar em enviar por lá.</strong> Se ele não abriu, use o botão abaixo.</p>
+            <a class="botao botao-destaque lead-enviar" id="lead-sucesso-link" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Abrir o WhatsApp de novo</a>
+            <button class="lead-voltar" type="button" data-lead-fechar>Voltar ao site</button>
+        </div>
+    </div>
+</div>
+
+<!-- Aviso de cookies (consent.js): aparece até a pessoa escolher e reabre por "Preferências de cookies".
+     Nenhuma ferramenta de medição ou de anúncio roda antes da escolha. Sem a categoria "Avaliações do Google" da Ortodontia. -->
+<div class="cookie-aviso" id="aviso-cookies" role="dialog" aria-modal="false" aria-labelledby="cookie-titulo" aria-describedby="cookie-texto" hidden>
+    <p class="cookie-titulo" id="cookie-titulo">Sua privacidade</p>
+    <p class="cookie-texto" id="cookie-texto">Usamos cookies para medir as visitas ao site e os anúncios da Dra. Nayane. Você escolhe o que aceita. <a href="politica-de-privacidade.html">Saiba mais</a>.</p>
+    <div class="cookie-opcoes" hidden>
+        <label class="cookie-opcao">
+            <input type="checkbox" id="cookie-estatistica">
+            <span><strong>Estatística</strong>Google Analytics e Microsoft Clarity, para entender como o site é usado.</span>
+        </label>
+        <label class="cookie-opcao">
+            <input type="checkbox" id="cookie-marketing">
+            <span><strong>Marketing</strong>Google e Meta (Facebook e Instagram), para medir os anúncios e mostrá-los a quem já visitou o site.</span>
+        </label>
+    </div>
+    <div class="cookie-acoes">
+        <button class="cookie-botao" type="button" data-consent="recusar">Recusar</button>
+        <button class="cookie-botao cookie-botao-link" type="button" data-consent="personalizar">Personalizar</button>
+        <button class="cookie-botao cookie-botao-link" type="button" data-consent="salvar" hidden>Salvar escolha</button>
+        <button class="cookie-botao cookie-botao-principal" type="button" data-consent="aceitar">Aceitar</button>
+    </div>
+</div>
+
+<!-- Ordem importa (a mesma da Ortodontia): eventos.js cria window.nayaneTrack; consent.js cria window.nmConsent; script.js
+     monta os links do WhatsApp; rastreio.js reconhece a origem da visita (precisa vir antes do lead-form.js);
+     lead-form.js abre o formulário nos botões do WhatsApp. -->
+<script src="eventos.js?v=20261203-01" defer></script>
+<script src="consent.js?v=20261203-01" defer></script>
+<script src="script.js?v=20261203-01" defer></script>
+<script src="rastreio.js?v=20261203-01" defer></script>
+<script src="lead-form.js?v=20261203-01" defer></script>
 </body>
 </html>
