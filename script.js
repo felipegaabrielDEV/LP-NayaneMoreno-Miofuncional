@@ -191,9 +191,9 @@
     }
 
     /* ---------- Números do topo: contagem ----------
-       Cada número vai de data-inicio (hoje 0) até data-contar, com o prefixo de data-prefixo (hoje "+").
-       Roda quando o número aparece na tela, uma única vez (sem hover, igual ao da Nutri Anna). Durante a contagem
-       o cartão ganha a classe .contando (sobe e cresce um pouco, como no site da Nutri Anna).
+       Cada número vai de data-inicio (hoje 0) até data-contar, com o prefixo de data-prefixo (hoje nenhum: "15", sem "+").
+       Roda quando o número aparece na tela, uma única vez (sem hover). Durante a contagem o cartão ganha a classe
+       .contando (sobe e cresce um pouco). O ano do curso (2019) não conta: é um ano, não um contador.
        Para mudar o ponto de partida, troque data-inicio no HTML. */
     const contadores = document.querySelectorAll("[data-contar]");
     const contar = el => {
@@ -202,7 +202,7 @@
         const inicio = Number(el.dataset.inicio ?? 0);
         const pre = el.dataset.prefixo ?? "";
         const duracao = 1400;
-        const cartao = el.closest("aside, li");
+        const cartao = el.closest(".hero-numero, li");
         el.dataset.rodando = "1";
         el.textContent = pre + inicio;
         cartao?.classList.add("contando");
@@ -220,7 +220,7 @@
         }, 450);
     };
     if ("IntersectionObserver" in window) {
-        /* Antes de aparecer, o número fica em +0 (como na Nutri Anna); com movimento reduzido ele já mostra o valor final */
+        /* Antes de aparecer, o número fica em 0; com movimento reduzido ele já mostra o valor final */
         if (!reduzMovimento) contadores.forEach(el => { el.textContent = (el.dataset.prefixo ?? "") + Number(el.dataset.inicio ?? 0); });
         const obsNum = new IntersectionObserver(entradas => {
             entradas.forEach(en => { if (en.isIntersecting) { contar(en.target); obsNum.unobserve(en.target); } });
