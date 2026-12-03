@@ -2,55 +2,88 @@
 
 Site de Tratamento Miofuncional da Dra. Nayane Moreno (Cirurgiã-Dentista, CRO-SE 2301, Aracaju/SE).
 
-> **Estado: em organização (03/12/2026).** Ainda não há código do site. Este repositório contém o `CLAUDE.md`, as skills e os subagentes do projeto e a lista de pendências. Projeto independente do site de Ortodontia (`felipegaabrielDEV/LP2-NayaneMoreno`).
+> **Estado: primeira versão da página no ramo `estrutura-visual` (03/12/2026).** Construída sobre o site de Ortodontia (`felipegaabrielDEV/LP2-NayaneMoreno`, commit `b3ae086`), com a mesma identidade visual e os mesmos componentes, adaptados à Miofuncional. Ainda não publicada: falta a aprovação do Felipe. Textos em azul na página são da prévia e precisam da validação da Dra. Nayane; marcas amarelas são informação que falta.
 
 ## Sobre o projeto
 
-Landing page para quem procura o Tratamento Miofuncional, com conversa qualificada no WhatsApp que vira agendamento de avaliação. Escopo, público e textos serão definidos no briefing, a partir das respostas da Dra. Nayane para este tema.
+Landing page para famílias que percebem sinais na criança (dorme de boca aberta, ronca, range os dentes, sono agitado, troca de dentes atrasada, postura) e procuram uma avaliação. Conversão: conversa qualificada no WhatsApp que vira agendamento de avaliação.
+
+Projeto independente do site de Ortodontia: o código foi copiado, não é compartilhado. O que veio de lá e o que mudou está em [`docs/heranca-ortodontia.md`](docs/heranca-ortodontia.md).
 
 ## Tecnologias
 
 HTML, CSS e JavaScript puros, sem framework nem build, publicados pelo GitHub Pages. Padrão técnico em `.claude/skills/construir-site/padrao-tecnico.md`.
 
-## Estrutura atual
+## Estrutura
 
 ```
-├── CLAUDE.md                     # Regras e contexto do projeto
-├── README.md                     # Este arquivo (pendências sempre atualizadas)
+├── index.html                    # Página principal (seções abaixo)
+├── 404.html                      # Página de endereço inexistente
+├── politica-de-privacidade.html  # Rascunho, para revisão jurídica
+├── styles.css                    # Visual da Ortodontia + "Blocos da Miofuncional" no fim do arquivo
+├── script.js                     # Menu, FAQ, carrossel, links do WhatsApp e botão "ocultar pendências"
+├── consent.js                    # Aviso de cookies (Estatística e Marketing; tudo negado por padrão)
+├── eventos.js                    # Eventos para o dataLayer (sem dado pessoal nem de saúde)
+├── rastreio.js                   # Origem da visita e link do WhatsApp (links da Tintim ainda vazios)
+├── lead-form.js                  # Formulário curto antes do WhatsApp (idade, nome e WhatsApp)
+├── assets/
+│   ├── marca/                    # Favicon provisório (sem a logo da Ortodontia)
+│   ├── profissional/             # Fotos da Dra. Nayane
+│   └── consultorio/              # Fotos do consultório
 ├── docs/
 │   └── heranca-ortodontia.md     # O que vem do site de Ortodontia e o que não vem
-└── .claude/
-    ├── skills/                   # briefing · referencias · construir-site · previa
-    └── agents/                   # pesquisador · revisor
+├── CLAUDE.md                     # Regras e contexto do projeto
+└── .claude/                      # Skills e subagentes do projeto
 ```
+
+**Seções da página, em ordem:** topo (pergunta para a família) · faixa de atalhos · Sinais para observar · Mitos comuns · Como é a avaliação · O tratamento em três etapas · Trabalho em conjunto (fono, fisioterapia respiratória, otorrino) · Sobre a Dra. · Consultório · Localização · Perguntas frequentes · Chamada final · Rodapé.
+
+**O que mudou em relação à Ortodontia:** o fio e o bráquete viraram uma onda (respiração); a logo com dente e fio saiu e ficou só o nome em texto; saíram convênios, avaliações do Google (Elfsight), antes e depois e depoimento; entraram sinais, mitos, etapas e equipe; o formulário pergunta a faixa de idade no lugar de "quem vai usar o aparelho" e convênio.
 
 ## Como rodar localmente
 
-Quando houver páginas: `python3 -m http.server 8000` e abrir `http://localhost:8000/`.
+```bash
+python3 -m http.server 8000
+```
+
+Abrir `http://localhost:8000/`. O botão **ocultar pendências** (canto de baixo, à esquerda) esconde as marcas amarelas e azuis para ver a página limpa.
 
 ## Pendências de conteúdo
 
-Decisões e organização (Felipe):
-- [ ] Criar a pasta **Miofuncional** no Drive e duplicar os documentos da Ortodontia
-- [ ] Definir o domínio do site
-- [ ] Decidir se o site pode citar a Ortodontia (e o contrário)
-- [ ] Decidir se a identidade visual segue igual ou ganha uma variação
-- [ ] Confirmar se o WhatsApp é o mesmo do site de Ortodontia
-- [ ] Criar os cinco links da Tintim deste projeto e o contêiner do GTM
-- [ ] Definir como o perfil do Google e a bio do Instagram vão apontar para os dois sites
-
 Da Dra. Nayane:
-- [ ] Responder de novo as perguntas específicas do Miofuncional (Profissional, Persona, Mercado e Concorrentes)
-- [ ] Confirmar o nome do tratamento que pode ser anunciado e o registro no CRO-SE (ver regra 2 do `CLAUDE.md`)
-- [ ] Enviar diploma, certificados e o credenciamento Myobrace
-- [ ] Autorizar, ou não, a menção à equipe (fono, fisioterapia respiratória, otorrino)
-- [ ] Enviar fotos e imagens do atendimento, com autorização escrita (e do responsável, para menores)
-- [ ] Enviar uma logo sem "Ortodontia" no nome
+- [ ] Confirmar o nome do tratamento que pode ser anunciado ("Tratamento Miofuncional" é título de trabalho)
+- [ ] Faixa de idade da avaliação (respostas diferentes: 5 a 10, 5 a 12 e 6 a 12 anos); o formulário usa até 5, 6 a 12 e 13 ou mais
+- [ ] Validar o título do topo, a lista de sinais e os textos (vieram das respostas dela no questionário de Ortodontia)
+- [ ] Validar as respostas dos três mitos
+- [ ] Validar os testes da avaliação e dizer o nome do aplicativo de exercícios (e se pode ser citado)
+- [ ] Duração da primeira consulta e se ela inclui exames
+- [ ] Validar as três etapas, o aparelho removível e a citação do credenciamento Myobrace
+- [ ] Confirmar se a frase "Eu avalio e somente indico tratamento em casos que realmente o paciente necessite" vale para este site
+- [ ] Enviar os certificados dos cursos (2019 e 2023) e o credenciamento Myobrace; confirmar o "2019" ao lado da foto
+- [ ] Registro no CRO-SE: a palavra "especialista" só entra depois de conferido
+- [ ] Apresentação nas palavras dela: por que se dedica à Miofuncional e como é o atendimento às crianças
+- [ ] Como descrever cada parceria (fono, fisioterapia respiratória, otorrino) e se os nomes dos profissionais podem aparecer
+- [ ] Duração média do tratamento, em palavras dela e sem prometer prazo
+- [ ] Se os convênios do consultório cobrem o tratamento miofuncional (a pergunta do formulário só volta se cobrirem)
+- [ ] Fotos do espaço de brincar (escalada, basquete, futebol e lousa), sem crianças ou com autorização escrita
+- [ ] Imagens do tratamento, só com autorização escrita do responsável
+- [ ] Uma logo e um ícone sem "Ortodontia" e sem o fio do aparelho (hoje: nome em texto e favicon provisório)
+- [ ] Confirmar o CNPJ na política de privacidade (é o mesmo da Ortodontia)
+
+Do Felipe:
+- [ ] Aprovar esta versão antes de qualquer publicação
+- [ ] Confirmar se este site usa o mesmo WhatsApp do consultório (hoje: (79) 99945-2813)
+- [ ] Definir o domínio (og:url, CNAME) e o cartão de compartilhamento de 1200 × 630 px (og:image)
+- [ ] Criar o contêiner do Google Tag Manager (ou decidir usar o da Ortodontia)
+- [ ] Criar os cinco links da Tintim deste projeto (Bio, Perfil do Google, Meta Ads, Google Ads e origem não identificada). Nunca usar os da Ortodontia
+- [ ] Decidir se o site pode citar a Ortodontia (e o contrário)
+- [ ] Definir como o perfil do Google e a bio do Instagram vão apontar para os dois sites
 
 Da agência:
 - [ ] Conferir a norma do CFO e do CRO-SE por escrito (nome do tratamento, fronteira com a Fonoaudiologia, imagens e depoimentos)
-- [ ] Briefing e referências
-- [ ] Política de privacidade própria deste site, com revisão jurídica
+- [ ] Revisão jurídica da política de privacidade (dados de crianças e adolescentes, Tintim se entrar)
+- [ ] Adaptar `ferramentas/testar-tintim.js` quando os links da Tintim existirem
+- [ ] Revisão independente (subagente `revisor`) antes da prévia
 
 ## Autor
 

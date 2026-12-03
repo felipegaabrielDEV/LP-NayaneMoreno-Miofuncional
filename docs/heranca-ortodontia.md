@@ -2,21 +2,26 @@
 
 Origem: `felipegaabrielDEV/LP2-NayaneMoreno`, branch `main`, commit **`b3ae086`** (03/12/2026). Para ler os arquivos, anexe esse repositório à sessão (`add_repo`) e abra o commit citado, não a ponta da `main`, que pode ter mudado.
 
-Princípio: **copia-se a engenharia; refaz-se o conteúdo.** Se uma correção for feita em um dos dois sites, registre aqui e avalie levá-la ao outro à mão (não há código compartilhado).
+Princípio: **copia-se a engenharia e a identidade visual; refaz-se o conteúdo.** Se uma correção for feita em um dos dois sites, registre aqui e avalie levá-la ao outro à mão (não há código compartilhado).
+
+> **Decisão do Felipe (03/12/2026):** o site da Miofuncional usa o de Ortodontia como base, com a mesma identidade visual, paleta, tipografia, componentes e linguagem visual, adaptando a estrutura e as seções à Miofuncional. Por isso `index.html` e `styles.css` foram copiados e adaptados (antes, a orientação era não copiá-los).
 
 ## Arquivos de código
 
-| Arquivo de origem | Copiar? | O que trocar ou conferir |
+Situação em 03/12/2026, ramo `estrutura-visual`:
+
+| Arquivo de origem | Situação | O que foi trocado ou ainda falta |
 |---|---|---|
-| `consent.js` | Sim, quase igual | Texto do aviso fica no HTML. Conferir as categorias (estatística, marketing, conteúdo externo) e se este site usa o widget de avaliações. |
-| `eventos.js` | Sim | Nenhum dado pessoal no `dataLayer` (regra 4 do `CLAUDE.md`). Revisar os nomes dos eventos com o Felipe. |
-| `rastreio.js` | Sim, depois de adaptar | Trocar os **cinco links da Tintim** pelos deste projeto (do Felipe). Rever as regras de origem e o `ENVIAR_RESPOSTAS`. Manter a regra de que `utm_term` não vai ao `dataLayer`. |
-| `lead-form.js` | Sim, depois de adaptar | Campos, perguntas e a mensagem do WhatsApp são do Miofuncional (a de lá fala em aparelho e convênio). Manter a ordem "nome e telefone no fim da mensagem" e a limpeza do nome. |
-| `script.js` | Só as partes genéricas | Menu, FAQ, carrossel e botões. Não copiar os textos nem os links. |
-| `404.html` | Sim | Trocar marca e textos. |
-| `politica-de-privacidade.html` | **Não copiar às cegas.** Usar como roteiro | Escrever para este site e este fluxo de dados; passar por revisão jurídica. Ver a lista de pontos para o jurídico nos comentários do arquivo de origem. |
-| `ferramentas/testar-tintim.js` | Sim, depois de adaptar | Testa os cinco canais, a mensagem, caracteres especiais e privacidade. Ajustar links, textos e botões. É o que prova que a origem não se perde. |
-| `index.html`, `styles.css` | **Não** | Conteúdo e visual são deste projeto. Aproveitar só a estrutura de `<head>` descrita em `padrao-tecnico.md`. |
+| `index.html` | Copiado e reescrito | Mesma estrutura de `<head>`, menu, rodapé, formulário e aviso de cookies. Seções novas: sinais, mitos, etapas e equipe. Saíram aparelhos, evolução, convênios, avaliações do Google, antes e depois e depoimento. |
+| `styles.css` | Copiado e adaptado | Mesmos tokens (cores, Montserrat, raios, sombras). O fio com bráquete virou onda (`.hero-onda`, `#onda-local`). Blocos novos no fim do arquivo ("Blocos da Miofuncional"). |
+| `consent.js` | Copiado | Só Estatística e Marketing (sem a categoria de conteúdo externo, porque não há Elfsight). |
+| `eventos.js` | Copiado | Seções observadas trocadas. Nenhum dado pessoal ou de saúde no `dataLayer` (regra 4 do `CLAUDE.md`). |
+| `rastreio.js` | Copiado, links vazios | Os **cinco links da Tintim** estão vazios até o Felipe criar os deste projeto: enquanto isso, o botão abre o `wa.me` do consultório com a mesma mensagem. Mantida a regra de que `utm_term` não vai ao `dataLayer`. |
+| `lead-form.js` | Copiado e adaptado | Pergunta a faixa de idade, o nome e o WhatsApp (sem convênio). Mantida a ordem "nome e telefone no fim da mensagem" e a limpeza do nome. |
+| `script.js` | Copiado e adaptado | Menu, FAQ, carrossel e botões. Mensagens do WhatsApp por seção reescritas; sem as abas de evolução e sem o Elfsight. |
+| `404.html` | Copiado e adaptado | Nome em texto no lugar da logo; link para os sinais. |
+| `politica-de-privacidade.html` | Reescrita a partir da de lá | Formulário, cookies e compartilhamento deste site; sem Elfsight; Tintim só entra quando os links existirem. Precisa de revisão jurídica. |
+| `ferramentas/testar-tintim.js` | Ainda não copiado | Copiar e ajustar quando os links da Tintim existirem. É o que prova que a origem não se perde. |
 | `links/index.html` | **Não aqui** | A página de links da bio fica no site de Ortodontia. Quando este site existir, ganha um cartão lá. |
 | `CNAME`, `sitemap.xml`, `robots.txt` | Refazer | Domínio e URLs deste projeto. |
 
@@ -43,8 +48,9 @@ Comprovadas no site de Ortodontia em 03/12/2026, com o serviço real:
 
 - Nome, CRO-SE 2301, 15 anos de profissão, graduação (2011).
 - Fotos profissionais da Dra., fotos do consultório, manual de identidade visual.
-- Endereço, horário, WhatsApp: **só se confirmados para este projeto.**
-- Logo: **só uma versão sem "Ortodontia" no nome.**
+- Endereço, horário, WhatsApp: **só se confirmados para este projeto.** (Na página estão os mesmos, com a confirmação do WhatsApp marcada como pendente.)
+- Logo: **só uma versão sem "Ortodontia" no nome.** Até ela chegar, o site usa o nome em texto (`.nome-marca`) e um favicon provisório.
+- Fotos de pacientes ou de crianças do site de Ortodontia: **não entram** sem confirmar que servem para este site e que há autorização.
 
 ## Decisões já tomadas no projeto de Ortodontia que afetam este
 
