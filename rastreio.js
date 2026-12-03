@@ -61,12 +61,12 @@
     const FONTE_META = ["facebook", "fb", "instagram", "ig", "meta", "an", "msg", "audience_network", "messenger"];
     const FONTE_GOOGLE_ADS = ["google", "google-ads", "google_ads", "googleads"];
 
-    /* ---------- Nome, telefone e respostas na mensagem (decidido em 03/12/2026: Opção A) ----------
-       A mensagem que segue pelo link da Tintim leva o texto do botão + as respostas do formulário (quem vai usar o
-       aparelho, convênio, nome e WhatsApp), para o consultório já receber o necessário para dar continuidade ao
-       atendimento. O link da Tintim é um endereço de terceiro e foi comprovado que o texto passa por ele (a Tintim
-       insere o código de rastreio nele); por isso a política de privacidade descreve esse caminho. Para voltar a
-       mandar só o texto do botão, troque para false (e ajuste a nota do formulário e a política). */
+    /* ---------- Nome, telefone e respostas na mensagem ----------
+       A mensagem leva o texto do botão + as respostas do formulário (faixa de idade, nome e WhatsApp), para o
+       consultório já receber o necessário para dar continuidade ao atendimento. Hoje ela vai direto ao wa.me.
+       [PENDENTE: quando os links da Tintim entrarem, o texto passa pelo endereço dela (terceiro), como no site de
+       Ortodontia. O Felipe decide se mantém assim (true) ou se manda só o texto do botão (false); a política de
+       privacidade precisa descrever o caminho escolhido.] */
     const ENVIAR_RESPOSTAS = true;
 
     /* ---------- Armazenamento da sessão (nunca quebra a página se estiver bloqueado) ----------
@@ -84,8 +84,7 @@
         if (texto === null) delete memoria[chave]; else memoria[chave] = texto;
         try { if (texto === null) sessionStorage.removeItem(chave); else sessionStorage.setItem(chave, texto); } catch (erro) { }
     };
-    /* Consentimento de marketing: lido direto do aviso de cookies (localStorage "nm_consent"), assim funciona
-       também na página de links, que não mostra o aviso mas compartilha a escolha feita no site. */
+    /* Consentimento de marketing: lido direto do aviso de cookies (localStorage "nm_consent"). */
     const temConsentimentoDeMarketing = () => {
         try { const c = JSON.parse(localStorage.getItem("nm_consent") || "null"); return !!(c && c.m); } catch (erro) { return false; }
     };

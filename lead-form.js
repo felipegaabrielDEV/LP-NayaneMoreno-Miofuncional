@@ -191,7 +191,8 @@
         /* Ordem das linhas: a Tintim insere um código invisível de rastreio NO MEIO do texto (na posição ceil(tamanho / 2),
            medido em 03/12/2026, sem olhar o que há ali). Com nome e WhatsApp por último, o meio cai no texto do botão ou
            nas perguntas de múltipla escolha, e o nome e o telefone chegam sem caractere invisível no meio (que atrapalharia
-           copiar o número ou buscar o nome). O teste ferramentas/testar-tintim.js confere isso para todos os botões. */
+           copiar o número ou buscar o nome). [PENDENTE: trazer o teste ferramentas/testar-tintim.js do site de Ortodontia
+           quando os links da Tintim existirem; é ele que confere isso para todos os botões.] */
         const mensagemCompleta = [
             textoDoBotao,
             "",

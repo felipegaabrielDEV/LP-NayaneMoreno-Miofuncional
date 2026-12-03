@@ -2,8 +2,8 @@
    Eventos da página para o Google Tag Manager (dataLayer)
    O site só AVISA o que aconteceu. Quem decide o que vai para GA4, Meta Pixel
    e Clarity é o painel do GTM, sempre respeitando o aviso de cookies
-   (consent.js). O passo a passo para o gestor de tráfego fica no Drive
-   (INTELIGÊNCIAS - META), não neste repositório público.
+   (consent.js). O passo a passo para o gestor de tráfego fica fora deste
+   repositório público. [PENDENTE: montar o do contêiner da Miofuncional.]
 
    Cada evento leva um event_id único, para as plataformas não contarem a mesma
    ação duas vezes (e para deduplicar com a Conversions API da Meta, se ativada).
