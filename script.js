@@ -45,6 +45,9 @@
     const abrirMenu = abrir => {
         botaoMenu.setAttribute("aria-expanded", String(abrir));
         botaoMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+        /* O menu começa onde o topo termina de verdade: no início da página a faixa da prévia
+           empurra o topo para baixo, e com a altura fixa o menu cobriria o botão de fechar. */
+        if (abrir) menuMovel.style.top = Math.max(0, topo.getBoundingClientRect().bottom) + "px";
         menuMovel.hidden = !abrir;
         document.body.classList.toggle("menu-aberto", abrir);
     };

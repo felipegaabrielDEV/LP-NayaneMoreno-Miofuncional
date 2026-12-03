@@ -1318,3 +1318,102 @@ body.sem-pendencias .previa-faixa { display: none; }
 .nome-marca small { color: #6B6B6B; font-size: .64rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; }
 .legal-topo .nome-marca strong { font-size: 1.15rem; }
 @media (max-width: 599px) { .rodape-marca .nome-marca { margin-inline: auto; justify-items: center; } }
+
+/* ==========================================================================
+   Refino de responsividade: celular e computador como duas experiências completas
+   Revisão de 03/12/2026 em 320, 375, 390, 430, 768, 1024, 1366 e 1920 px.
+   Fica no fim do arquivo de propósito: ajusta blocos herdados sem reescrevê-los.
+   ========================================================================== */
+
+/* ---------- Rótulos longos dos botões ----------
+   No celular, "pelo WhatsApp" e "com a Dra. Nayane" saem do texto (o ícone já diz que é WhatsApp). Assim o botão fica numa
+   linha só, com o ícone colado ao texto, em vez de quebrar em duas linhas com o ícone sozinho na borda. */
+@media (max-width: 479px) { .so-largo { display: none; } }
+
+/* ---------- Topo ---------- */
+/* Celular e tablet: o botão e o link "Ver os sinais" ficam alinhados ao texto (que é alinhado à esquerda). */
+@media (max-width: 599px) {
+    .hero .rotulo { letter-spacing: .12em; }
+    .hero-acoes .botao { white-space: nowrap; }
+    /* O cartão do nome sobe um pouco: antes ele encostava nos dois números da base da foto. */
+    .cartao-credencial { bottom: 92px; }
+}
+@media (max-width: 359px) {
+    .hero-acoes .botao { padding-inline: 16px; font-size: .9rem; }
+    .hero-numeros small { letter-spacing: .03em; }
+}
+/* Do tablet para cima: botão e link lado a lado, alinhados à esquerda como o parágrafo. */
+@media (min-width: 600px) {
+    .hero-acoes { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 14px 30px; }
+}
+
+/* ---------- Sinais ----------
+   Celular: lista compacta (ícone à esquerda, texto à direita). Os 6 cartões altos ocupavam mais de 1.600 px de rolagem;
+   assim a seção inteira cabe em pouco mais de uma tela e a família lê os sinais em sequência. */
+@media (max-width: 599px) {
+    .sinais { gap: 10px; }
+    .sinais li { flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; }
+    .sinal-icone { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--menta); box-shadow: inset 0 0 0 1px #16AD8E33; }
+    .sinal-icone::after { display: none; }
+    .sinal-icone svg { width: 28px; height: 28px; }
+    .sinal-texto { padding: 0; }
+    .sinais h3 { margin: 0 0 3px; font-size: 1.02rem; line-height: 1.3; }
+    .sinais p { font-size: .88rem; line-height: 1.5; }
+    .sinais-nota { margin-top: 18px; padding: 14px 16px; font-size: .88rem; }
+}
+
+/* ---------- Passo a passo ----------
+   Celular: número e título na mesma linha e o texto embaixo, na largura inteira do cartão. Antes o número ficava numa
+   coluna própria e o ícone ocupava a direita, e o texto corria numa faixa estreita de ~200 px. */
+@media (max-width: 599px) {
+    .passo-cartao { display: grid; grid-template-columns: 38px minmax(0, 1fr); column-gap: 12px; row-gap: 8px; align-items: center; padding: 16px 16px 18px; }
+    .passo-num { width: 38px; height: 38px; flex-basis: 38px; font-size: .9rem; }
+    .passo-texto { display: contents; }
+    .passo h3 { grid-column: 2; margin: 0; padding-right: 44px; }
+    .passo p { grid-column: 1 / -1; font-size: .9rem; }
+    .passo-icone { top: 15px; right: 14px; width: 36px; height: 36px; }
+    .passo-icone svg { width: 18px; height: 18px; }
+}
+
+/* ---------- Etapas do tratamento ---------- */
+/* Celular: o painel do topo fica baixo (só o número e o ícone), para o texto aparecer logo. */
+@media (max-width: 599px) {
+    .secao-etapas .etapas { gap: 22px; }
+    .secao-etapas .etapa-arte { aspect-ratio: auto; height: 92px; }
+    .secao-etapas .etapa-arte svg { width: 44px; height: 44px; }
+    .secao-etapas .etapa-tag { margin-top: 14px; }
+    .secao-etapas .etapa h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .secao-etapas .etapa p { line-height: 1.7; margin-bottom: 8px; }
+}
+/* Computador: os cartões dos lados acompanham o próprio conteúdo e ficam centrados em relação ao do meio, que é o destaque.
+   Antes eles esticavam até a altura do cartão do meio e sobrava um vazio grande embaixo do texto. */
+@media (min-width: 1024px) {
+    .secao-etapas .etapas { align-items: center; max-width: 1120px; margin-inline: auto; }
+    .secao-etapas .etapa-arte { aspect-ratio: 2.3; }
+    /* Os dois cartões dos lados com a mesma altura, para o conjunto ficar simétrico em volta do destaque. */
+    .secao-etapas .etapa:not(.etapa-destaque) { min-height: clamp(390px, 33vw, 420px); }
+    /* O botão e o link "Ver os sinais" cabem lado a lado na coluna do texto. */
+    .hero-acoes { max-width: none; }
+}
+
+/* ---------- Sobre ---------- */
+@media (max-width: 599px) {
+    /* A foto em pé ocupava quase uma tela inteira antes do texto; fica mais baixa e com o rosto no centro do recorte. */
+    #sobre .sobre-foto img { aspect-ratio: 1 / 1.08; object-position: center 15%; }
+}
+
+/* ---------- Chamada final ----------
+   Computador: o botão e as informações (horário e bairro) ficam lado a lado, separados por uma linha fina, e o título
+   ocupa a largura toda. Antes tudo empilhava nos dois terços da esquerda e sobrava um vazio à direita da caixa.
+   Só a partir de 1200 px: abaixo disso o botão quebraria em duas linhas, então vale o empilhado herdado. */
+@media (min-width: 1200px) {
+    .final-caixa h2 { max-width: none; }
+    .final-acao { display: flex; flex-direction: row; align-items: center; gap: 22px; width: auto; }
+    .final-acao .final-info { flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; padding-left: 22px; border-left: 1px solid #FFFFFF26; }
+}
+
+/* ---------- Rodapé ---------- */
+/* Computador: a coluna do endereço ganha largura (o número da rua quebrava sozinho numa linha). */
+@media (min-width: 1024px) { .rodape-grade { grid-template-columns: 1.25fr 1fr 1.3fr 1fr; gap: 40px; } }
+/* Celular: contatos com área de toque de 44 px (antes ~25 px). */
+@media (max-width: 599px) { .rodape-col a { min-height: 44px; align-items: center; margin-bottom: 4px; } }
