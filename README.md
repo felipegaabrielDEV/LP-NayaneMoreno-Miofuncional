@@ -65,7 +65,8 @@ Da Dra. Nayane:
 - [ ] Apresentação nas palavras dela: por que se dedica à Miofuncional e como é o atendimento às crianças
 - [ ] Como descrever cada parceria (fono, fisioterapia respiratória, otorrino) e se os nomes dos profissionais podem aparecer
 - [ ] Duração média do tratamento, em palavras dela e sem prometer prazo
-- [ ] Se os convênios do consultório cobrem o tratamento miofuncional (a pergunta do formulário só volta se cobrirem)
+- [ ] Se os convênios do consultório cobrem o tratamento miofuncional. O cartão "Particular ou convênio" do topo (SulAmérica, Amil, Petrobras e Porto Seguro) já está no site, igual ao da Ortodontia, a pedido do Felipe; se não cobrirem, apagar o cartão e a linha do topo (a pergunta do formulário e a resposta do FAQ só voltam se cobrirem)
+- [ ] Autorização das operadoras para o uso das marcas no topo (SulAmérica, Amil, Petrobras e Porto Seguro)
 - [ ] Fotos do espaço de brincar (escalada, basquete, futebol e lousa), sem crianças ou com autorização escrita
 - [ ] Imagens do tratamento, só com autorização escrita do responsável
 - [ ] Validar as fotos ilustrativas dos sinais (geradas por IA no ChatGPT e no Gemini, uma criança diferente em cada sinal)

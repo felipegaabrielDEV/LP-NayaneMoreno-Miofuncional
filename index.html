@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/profissional/dra-nayane-topo-900.webp" imagesrcset="assets/profissional/dra-nayane-topo-560.webp 560w, assets/profissional/dra-nayane-topo-900.webp 900w" imagesizes="(min-width: 1024px) 460px, 86vw">
-    <link rel="stylesheet" href="styles.css?v=20261211-04">
+    <link rel="stylesheet" href="styles.css?v=20261211-05">
 </head>
 <body>
 
@@ -175,7 +175,16 @@
                     <a class="botao botao-destaque" href="#" data-wa data-wa-origin="hero"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>Quero agendar a avaliação</a>
                     <a class="link-seta" href="#sinais">Ver os sinais para observar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
                 </div>
-                <span class="pend pend-validar pend-bloco">A validar com a Dra.: título, sinais e texto acima, e o "2019" ao lado da foto (curso de Miofuncional). Nome do tratamento a conferir com a norma do CFO.</span>
+                <!-- Convênios no celular/tablet (no desktop o cartão fica sobre a foto). Igual ao site da Ortodontia.
+                     [PENDENTE: confirmar com a Dra. se estes convênios cobrem o tratamento miofuncional e a autorização das operadoras para as marcas.] -->
+                <nav class="convenios-linha" aria-label="Formas de atendimento">
+                    <span class="convenios-linha-titulo">Particular ou convênio</span>
+                    <a href="#duvidas" class="cc-chip" aria-label="Convênio SulAmérica: ver dúvidas frequentes"><img src="assets/convenios/sulamerica.webp" width="534" height="146" alt="SulAmérica"></a>
+                    <a href="#duvidas" class="cc-chip" aria-label="Convênio Amil Dental: ver dúvidas frequentes"><img src="assets/convenios/amil-dental.webp" width="247" height="147" alt="Amil Dental"></a>
+                    <a href="#duvidas" class="cc-chip" aria-label="Convênio Petrobras: ver dúvidas frequentes"><img class="cc-petrobras" src="assets/convenios/petrobras-horizontal.webp" width="184" height="37" alt="Petrobras"></a>
+                    <a href="#duvidas" class="cc-chip" aria-label="Convênio Porto Seguro: ver dúvidas frequentes"><img class="cc-porto" src="assets/convenios/porto-seguro.webp" width="143" height="184" alt="Porto Seguro"></a>
+                </nav>
+                <span class="pend pend-validar pend-bloco">A validar com a Dra.: título, sinais e texto acima, e o "2019" ao lado da foto (curso de Miofuncional). Nome do tratamento a conferir com a norma do CFO. Convênios (SulAmérica, Amil, Petrobras e Porto Seguro): confirmar se cobrem o tratamento miofuncional e se as operadoras autorizam as marcas.</span>
             </div>
             <div class="hero-foto">
                 <!-- Onda do topo: no site de Ortodontia aqui ficava o fio com bráquete. Mesma posição, cores e luz, sem aparelho:
@@ -206,6 +215,16 @@
                     <strong>Dra. Nayane Moreno</strong>
                     <span>Cirurgiã-Dentista · CRO-SE 2301</span>
                 </div>
+                <!-- Cartão de convênios/particular: só no desktop, sobre a foto. Mesmas pendências da linha do celular. -->
+                <nav class="cartao-convenios" aria-label="Formas de atendimento">
+                    <span class="cartao-convenios-titulo">Particular ou convênio</span>
+                    <span class="cartao-convenios-lista">
+                        <a href="#duvidas" class="cc-chip" aria-label="Convênio SulAmérica: ver dúvidas frequentes"><img src="assets/convenios/sulamerica.webp" width="534" height="146" alt="SulAmérica" loading="lazy"></a>
+                        <a href="#duvidas" class="cc-chip" aria-label="Convênio Amil Dental: ver dúvidas frequentes"><img src="assets/convenios/amil-dental.webp" width="247" height="147" alt="Amil Dental" loading="lazy"></a>
+                        <a href="#duvidas" class="cc-chip" aria-label="Convênio Petrobras: ver dúvidas frequentes"><img class="cc-petrobras" src="assets/convenios/petrobras-horizontal.webp" width="184" height="37" alt="Petrobras" loading="lazy"></a>
+                        <a href="#duvidas" class="cc-chip" aria-label="Convênio Porto Seguro: ver dúvidas frequentes"><img class="cc-porto" src="assets/convenios/porto-seguro.webp" width="143" height="184" alt="Porto Seguro" loading="lazy"></a>
+                    </span>
+                </nav>
                 <!-- Números: 15 anos de Odontologia (fato: graduação em 2011) e os cursos de Miofuncional (a validar, ver o marcador ao lado).
                      Sem "+" e sem contador no ano: "1º curso" podia ser lido como "o primeiro curso de Miofuncional" (pioneirismo). -->
                 <div class="hero-numeros">
@@ -765,10 +784,10 @@
 <!-- Ordem importa (a mesma da Ortodontia): eventos.js cria window.nayaneTrack; consent.js cria window.nmConsent; script.js
      monta os links do WhatsApp; rastreio.js reconhece a origem da visita (precisa vir antes do lead-form.js);
      lead-form.js abre o formulário nos botões do WhatsApp. -->
-<script src="eventos.js?v=20261211-04" defer></script>
-<script src="consent.js?v=20261211-04" defer></script>
-<script src="script.js?v=20261211-04" defer></script>
-<script src="rastreio.js?v=20261211-04" defer></script>
-<script src="lead-form.js?v=20261211-04" defer></script>
+<script src="eventos.js?v=20261211-05" defer></script>
+<script src="consent.js?v=20261211-05" defer></script>
+<script src="script.js?v=20261211-05" defer></script>
+<script src="rastreio.js?v=20261211-05" defer></script>
+<script src="lead-form.js?v=20261211-05" defer></script>
 </body>
 </html>
