@@ -78,7 +78,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/profissional/dra-nayane-topo-900.webp" imagesrcset="assets/profissional/dra-nayane-topo-560.webp 560w, assets/profissional/dra-nayane-topo-900.webp 900w" imagesizes="(min-width: 1024px) 460px, 86vw">
-    <link rel="stylesheet" href="styles.css?v=20261203-04">
+    <link rel="stylesheet" href="styles.css?v=20261211-01">
 </head>
 <body>
 
@@ -247,32 +247,57 @@
                 <p>Se algum destes sinais faz parte da rotina da criança, vale uma avaliação.</p>
                 <span class="pend pend-validar pend-bloco">A validar: a lista de sinais veio das respostas da Dra. no questionário de Ortodontia. Ela confirma os sinais e as palavras.</span>
             </header>
+            <!-- Fotos ilustrativas, geradas por IA (nenhuma é de paciente). Cada sinal tem uma criança diferente.
+                 Fotos em 3:2 (600 e 900 px), na pasta assets/sinais. Para trocar uma foto, mantenha o mesmo nome e a proporção.
+                 [PENDENTE: conferir a norma do CFO e do CRO-SE sobre imagens geradas por IA antes do lançamento.] -->
             <ul class="sinais">
-                <li class="revelar">
-                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-boca-aberta"/></svg></div>
+                <li class="sinal revelar">
+                    <figure class="sinal-foto">
+                        <img src="assets/sinais/sinal-01-boca-aberta-600.webp" srcset="assets/sinais/sinal-01-boca-aberta-600.webp 600w, assets/sinais/sinal-01-boca-aberta-900.webp 900w" sizes="(min-width: 1200px) 370px, (min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="900" height="600" loading="lazy" decoding="async" alt="Menina dormindo de lado com a boca aberta, abraçada a um coelho de pelúcia">
+                        <span class="sinal-num" aria-hidden="true">01</span>
+                    </figure>
                     <div class="sinal-texto"><h3>Dorme de boca aberta</h3><p>A boca fica aberta durante o sono e, às vezes, também durante o dia.</p></div>
                 </li>
-                <li class="revelar">
-                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-ronco"/></svg></div>
+                <li class="sinal revelar">
+                    <figure class="sinal-foto">
+                        <img src="assets/sinais/sinal-02-ronca-600.webp" srcset="assets/sinais/sinal-02-ronca-600.webp 600w, assets/sinais/sinal-02-ronca-900.webp 900w" sizes="(min-width: 1200px) 370px, (min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="900" height="600" loading="lazy" decoding="async" alt="Mãe na porta do quarto à noite, olhando o filho dormir de boca aberta">
+                        <span class="sinal-num" aria-hidden="true">02</span>
+                    </figure>
                     <div class="sinal-texto"><h3>Ronca</h3><p>Faz barulho ao respirar dormindo, com frequência.</p></div>
                 </li>
-                <li class="revelar">
-                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-ranger"/></svg></div>
+                <!-- Provisório: a foto deste sinal ainda está em produção. Quando chegar, copie o <li> de cima,
+                     troque o nome para sinal-03-range-dentes e apague este bloco. -->
+                <li class="sinal sinal-provisorio revelar">
+                    <figure class="sinal-foto sinal-foto-arte">
+                        <svg aria-hidden="true"><use href="#i-ranger"/></svg>
+                        <span class="sinal-num" aria-hidden="true">03</span>
+                        <span class="pend sinal-pend">Foto em produção</span>
+                    </figure>
                     <div class="sinal-texto"><h3>Range os dentes</h3><p>Range ou aperta os dentes, principalmente à noite.</p></div>
                 </li>
-                <li class="revelar">
-                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-sono"/></svg></div>
+                <li class="sinal revelar">
+                    <figure class="sinal-foto">
+                        <img src="assets/sinais/sinal-04-sono-agitado-600.webp" srcset="assets/sinais/sinal-04-sono-agitado-600.webp 600w, assets/sinais/sinal-04-sono-agitado-900.webp 900w" sizes="(min-width: 1200px) 370px, (min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="900" height="600" loading="lazy" decoding="async" alt="Menino dormindo atravessado na cama, com o braço para fora e o lençol revirado">
+                        <span class="sinal-num" aria-hidden="true">04</span>
+                    </figure>
                     <div class="sinal-texto"><h3>Sono agitado</h3><p>Mexe muito na cama e parece não descansar à noite.</p></div>
                 </li>
-                <li class="revelar">
-                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-dente"/></svg></div>
+                <li class="sinal revelar">
+                    <figure class="sinal-foto">
+                        <img src="assets/sinais/sinal-05-troca-dentes-600.webp" srcset="assets/sinais/sinal-05-troca-dentes-600.webp 600w, assets/sinais/sinal-05-troca-dentes-900.webp 900w" sizes="(min-width: 1200px) 370px, (min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="900" height="600" loading="lazy" decoding="async" alt="Menina sorrindo, com um espaço onde caiu um dente de leite">
+                        <span class="sinal-num" aria-hidden="true">05</span>
+                    </figure>
                     <div class="sinal-texto"><h3>Atraso na troca dos dentes</h3><p>Os dentes de leite demoram a cair ou os permanentes demoram a nascer.</p></div>
                 </li>
-                <li class="revelar">
-                    <div class="sinal-icone"><svg aria-hidden="true"><use href="#i-postura"/></svg></div>
+                <li class="sinal revelar">
+                    <figure class="sinal-foto">
+                        <img src="assets/sinais/sinal-06-postura-600.webp" srcset="assets/sinais/sinal-06-postura-600.webp 600w, assets/sinais/sinal-06-postura-900.webp 900w" sizes="(min-width: 1200px) 370px, (min-width: 900px) 31vw, (min-width: 600px) 46vw, 92vw" width="900" height="600" loading="lazy" decoding="async" alt="Menino de perfil estudando no tablet, com a cabeça projetada para a frente e os ombros curvados">
+                        <span class="sinal-num" aria-hidden="true">06</span>
+                    </figure>
                     <div class="sinal-texto"><h3>Postura</h3><p>Cabeça projetada para a frente ou ombros caídos no dia a dia.</p></div>
                 </li>
             </ul>
+            <p class="nota-ilustrativa">Imagens ilustrativas.</p>
             <div class="sinais-nota">
                 <svg aria-hidden="true"><use href="#i-info"/></svg>
                 <p><strong>Ronco e sono agitado:</strong> o consultório não faz diagnóstico de ronco nem de apneia. Quando necessário, a avaliação médica com o otorrino faz parte do caminho.</p>
@@ -737,10 +762,10 @@
 <!-- Ordem importa (a mesma da Ortodontia): eventos.js cria window.nayaneTrack; consent.js cria window.nmConsent; script.js
      monta os links do WhatsApp; rastreio.js reconhece a origem da visita (precisa vir antes do lead-form.js);
      lead-form.js abre o formulário nos botões do WhatsApp. -->
-<script src="eventos.js?v=20261203-04" defer></script>
-<script src="consent.js?v=20261203-04" defer></script>
-<script src="script.js?v=20261203-04" defer></script>
-<script src="rastreio.js?v=20261203-04" defer></script>
-<script src="lead-form.js?v=20261203-04" defer></script>
+<script src="eventos.js?v=20261211-01" defer></script>
+<script src="consent.js?v=20261211-01" defer></script>
+<script src="script.js?v=20261211-01" defer></script>
+<script src="rastreio.js?v=20261211-01" defer></script>
+<script src="lead-form.js?v=20261211-01" defer></script>
 </body>
 </html>

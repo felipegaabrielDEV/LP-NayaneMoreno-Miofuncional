@@ -232,26 +232,51 @@ body.menu-aberto { overflow: hidden; }
 .nota-centro p { font-weight: 600; color: var(--tinta); }
 .nota-pequena { margin: 28px auto 0; max-width: 620px; text-align: center; font-size: .9rem; }
 
-/* Sinais (base: o bloco "Situações" da Ortodontia). Na Miofuncional o topo do cartão leva um ícone, e não uma foto:
-   imagens de crianças só entram com autorização escrita de quem responde por elas (ver CLAUDE.md). */
+/* ---------- Sinais ----------
+   Mesma estrutura do bloco "Situações" da Ortodontia: foto em 3:2 em cima, legenda embaixo.
+   As fotos são ilustrativas (geradas por IA, nenhuma é de paciente) e cada sinal tem uma criança diferente.
+   O número do sinal fica num selo de vidro, o mesmo recurso do cartão com o nome da Dra. no topo da página. */
 .sinais { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
 .sinais li { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--borda); border-radius: 22px; background: #fff; transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s; }
-.sinal-icone { aspect-ratio: 900 / 640; overflow: hidden; background: var(--menta); }
-.sinal-icone img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
-.sinal-texto { padding: 20px 22px 24px; }
-.sinais h3 { font-size: 1.2rem; margin-bottom: 6px; }
-.sinais p { margin: 0; font-size: .94rem; }
-.nota-ilustrativa { margin-top: 18px; text-align: center; }
-/* Computador: a altura da foto acompanha a altura da janela, para as duas fileiras (6 fotos) caberem juntas na tela em zoom 100%.
-   As fotos já foram recortadas em 900x640 centradas na boca e no objeto, então o corte extra é pequeno. */
-@media (min-width: 1024px) {
-    .sinais { gap: 20px; }
-    .sinal-icone { aspect-ratio: auto; height: clamp(140px, 25vh, 260px); }
-    .sinal-texto { padding: 14px 18px 16px; }
-    .sinais h3 { margin-bottom: 4px; font-size: 1.05rem; }
-    .sinais p { font-size: .88rem; line-height: 1.5; }
+.sinal-foto { position: relative; margin: 0; aspect-ratio: 3 / 2; overflow: hidden; background: var(--menta); }
+.sinal-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+/* Leve sombra verde na base da foto: costura a imagem com o cartão branco sem criar uma "borda". */
+.sinal-foto::after { content: ""; position: absolute; inset: auto 0 0; height: 38%; background: linear-gradient(to top, #0F3F361A, transparent); pointer-events: none; }
+.sinal-num { position: absolute; z-index: 1; top: 12px; left: 12px; display: grid; place-items: center; min-width: 42px; height: 30px; padding: 0 11px; border: 1px solid #FFFFFF99; border-radius: 999px; background: #FFFFFFD1; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--verde); font-size: .74rem; font-weight: 700; letter-spacing: .08em; box-shadow: 0 8px 18px -10px #0F3F3680; }
+.sinal-texto { padding: 18px 22px 22px; }
+/* Traço curto em verde acima do título: dá ritmo às seis legendas e repete o detalhe dos rótulos das seções. */
+.sinal-texto::before { content: ""; display: block; width: 26px; height: 3px; margin-bottom: 12px; border-radius: 3px; background: var(--marca); }
+.sinais h3 { font-size: 1.12rem; margin-bottom: 6px; }
+.sinais p { margin: 0; font-size: .92rem; line-height: 1.6; }
+.nota-ilustrativa { margin: 16px 0 0; text-align: center; font-size: .82rem; color: #6B6B6B; }
+
+/* Sinal sem foto (provisório): fundo menta com o ícone num círculo branco, no mesmo tamanho das fotos. */
+.sinal-foto-arte { display: grid; place-items: center; background: radial-gradient(circle at 50% 118%, #16AD8E33 0, transparent 62%), linear-gradient(160deg, var(--menta), #F7FBFA); }
+.sinal-foto-arte::before { content: ""; position: absolute; width: 104px; height: 104px; border-radius: 50%; background: #fff; box-shadow: 0 14px 32px -14px #0F3F3659, 0 0 0 10px #FFFFFF80; }
+.sinal-foto-arte::after { display: none; }
+.sinal-foto-arte svg { position: relative; width: 54px; height: 54px; color: var(--verde-2); }
+.sinal-pend { position: absolute; right: 12px; bottom: 12px; }
+
+/* Celular: a foto fica um pouco mais baixa (16:10) para a seção não alongar demais na rolagem. */
+@media (max-width: 599px) {
+    .sinais { gap: 14px; }
+    .sinal-foto { aspect-ratio: 16 / 10; }
+    .sinal-texto { padding: 14px 18px 18px; }
+    .sinal-texto::before { margin-bottom: 10px; }
+    .sinais h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .sinais p { font-size: .9rem; line-height: 1.55; }
 }
-@media (hover: hover) { .sinais li:hover { transform: translateY(-6px); box-shadow: var(--sombra-p); border-color: var(--marca); } .sinais li:hover .sinal-icone img { transform: scale(1.04); } }
+@media (min-width: 1024px) {
+    .sinais { gap: 22px; }
+    .sinal-texto { padding: 16px 20px 20px; }
+    .sinais h3 { font-size: 1.06rem; }
+    .sinais p { font-size: .89rem; line-height: 1.55; }
+}
+@media (hover: hover) {
+    .sinais li:hover { transform: translateY(-6px); box-shadow: var(--sombra-p); border-color: var(--marca); }
+    .sinais li:hover .sinal-foto img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .sinais li, .sinal-foto img { transition: none; } .sinais li:hover { transform: none; } .sinais li:hover .sinal-foto img { transform: none; } }
 
 /* Etapas do tratamento (base: o bloco de aparelhos da Ortodontia) */
 .etapas { display: grid; gap: 18px; }
@@ -1245,13 +1270,6 @@ body.lead-aberto { overflow: hidden; }
 .previa-faixa .pend { margin: 0 2px; }
 body.sem-pendencias .previa-faixa { display: none; }
 
-/* ---------- Sinais: ícone no topo do cartão ---------- */
-.sinal-icone { position: relative; display: grid; place-items: center; aspect-ratio: auto; height: 150px;
-    background: radial-gradient(circle at 50% 120%, #16AD8E2E 0, transparent 60%), linear-gradient(160deg, var(--menta), #F7FBFA); }
-.sinal-icone::after { content: ""; position: absolute; width: 96px; height: 96px; border-radius: 50%; background: #fff; box-shadow: 0 12px 30px -14px #0F3F3659, 0 0 0 8px #FFFFFF80; }
-.sinal-icone svg { position: relative; z-index: 1; width: 52px; height: 52px; color: var(--verde-2); transition: transform .6s var(--ease); }
-@media (min-width: 1024px) { .sinal-icone { height: 132px; } }
-@media (hover: hover) { .sinais li:hover .sinal-icone svg { transform: scale(1.1) rotate(-4deg); } }
 .sinais-nota { display: flex; gap: 12px; align-items: flex-start; max-width: 760px; margin: 28px auto 0; padding: 16px 18px; border: 1px solid var(--menta-2); border-radius: var(--raio-p); background: var(--fundo); font-size: .92rem; }
 .sinais-nota svg { width: 22px; height: 22px; margin-top: 2px; color: var(--botao); }
 .sinais-nota p { margin: 0; }
@@ -1347,18 +1365,8 @@ body.sem-pendencias .previa-faixa { display: none; }
     .hero-acoes { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 14px 30px; }
 }
 
-/* ---------- Sinais ----------
-   Celular: lista compacta (ícone à esquerda, texto à direita). Os 6 cartões altos ocupavam mais de 1.600 px de rolagem;
-   assim a seção inteira cabe em pouco mais de uma tela e a família lê os sinais em sequência. */
+/* Celular: nota dos sinais mais compacta. */
 @media (max-width: 599px) {
-    .sinais { gap: 10px; }
-    .sinais li { flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; }
-    .sinal-icone { flex: none; width: 58px; height: 58px; border-radius: 50%; background: var(--menta); box-shadow: inset 0 0 0 1px #16AD8E33; }
-    .sinal-icone::after { display: none; }
-    .sinal-icone svg { width: 28px; height: 28px; }
-    .sinal-texto { padding: 0; }
-    .sinais h3 { margin: 0 0 3px; font-size: 1.02rem; line-height: 1.3; }
-    .sinais p { font-size: .88rem; line-height: 1.5; }
     .sinais-nota { margin-top: 18px; padding: 14px 16px; font-size: .88rem; }
 }
 
