@@ -68,7 +68,7 @@ Da Dra. Nayane:
 - [ ] Se os convênios do consultório cobrem o tratamento miofuncional (a pergunta do formulário só volta se cobrirem)
 - [ ] Fotos do espaço de brincar (escalada, basquete, futebol e lousa), sem crianças ou com autorização escrita
 - [ ] Imagens do tratamento, só com autorização escrita do responsável
-- [ ] Validar as fotos ilustrativas dos sinais (geradas por IA, uma criança diferente em cada sinal)
+- [ ] Validar as fotos ilustrativas dos sinais (geradas por IA no ChatGPT e no Gemini, uma criança diferente em cada sinal)
 - [ ] Uma logo e um ícone sem "Ortodontia" e sem o fio do aparelho (hoje: nome em texto e favicon provisório)
 - [ ] Confirmar o CNPJ na política de privacidade (é o mesmo da Ortodontia)
 - [ ] Confirmar endereço e horário para este site (hoje: os mesmos do site de Ortodontia)
@@ -88,7 +88,6 @@ Do Felipe:
 - [ ] Definir como o perfil do Google e a bio do Instagram vão apontar para os dois sites
 
 Da agência:
-- [ ] Gerar a foto do sinal 3 ("Range os dentes"): hoje o cartão mostra o ícone, como provisório. Ao chegar, salvar em `assets/sinais/sinal-03-range-dentes-600.webp` e `-900.webp` (3:2) e trocar o cartão no `index.html`
 - [ ] Conferir a norma do CFO e do CRO-SE sobre imagens de crianças geradas por IA em publicidade (o bloco leva "Imagens ilustrativas")
 - [ ] Conferir a norma do CFO e do CRO-SE por escrito (nome do tratamento, fronteira com a Fonoaudiologia e com a Fisioterapia, imagens e depoimentos)
 - [ ] Quando o domínio entrar: trocar a `<base>` da `404.html` para `/`, criar `CNAME`, `robots.txt` e `sitemap.xml` e pôr o `canonical`
