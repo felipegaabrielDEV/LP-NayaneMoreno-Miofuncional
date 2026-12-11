@@ -78,7 +78,7 @@ Da Dra. Nayane:
 Do Felipe:
 - [ ] Aprovar esta versão antes de qualquer publicação
 - [ ] Confirmar se este site usa o mesmo WhatsApp do consultório (hoje: (79) 99945-2813)
-- [ ] Definir o domínio (og:url, CNAME) e o cartão de compartilhamento de 1200 × 630 px (og:image)
+- [ ] Definir o domínio (og:url, og:image, CNAME). O cartão de compartilhamento 1200 × 630 px já existe (`assets/compartilhar/compartilhar-20261211.jpg`) e usa o endereço do GitHub Pages
 - [ ] Criar o contêiner do Google Tag Manager (ou decidir usar o da Ortodontia)
 - [ ] Criar os cinco links da Tintim deste projeto (Bio, Perfil do Google, Meta Ads, Google Ads e origem não identificada). Nunca usar os da Ortodontia
 - [ ] Decidir se o site pode citar a Ortodontia (e o contrário)
