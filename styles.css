@@ -1351,7 +1351,7 @@ body.sem-pendencias .previa-faixa { display: none; }
 @media (max-width: 479px) { .so-largo { display: none; } }
 
 /* ---------- Topo ---------- */
-/* Celular e tablet: o botão e o link "Ver os sinais" ficam alinhados ao texto (que é alinhado à esquerda). */
+/* Botão e link "Ver os sinais" empilhados e centrados na coluna do texto, como no site da Ortodontia (regra base .hero-acoes). */
 @media (max-width: 599px) {
     .hero .rotulo { letter-spacing: .12em; }
     .hero-acoes .botao { white-space: nowrap; }
@@ -1362,11 +1362,6 @@ body.sem-pendencias .previa-faixa { display: none; }
     .hero-acoes .botao { padding-inline: 16px; font-size: .9rem; }
     .hero-numeros small { letter-spacing: .03em; }
 }
-/* Do tablet para cima: botão e link lado a lado, alinhados à esquerda como o parágrafo. */
-@media (min-width: 600px) {
-    .hero-acoes { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 14px 30px; }
-}
-
 /* Celular: nota dos sinais mais compacta. */
 @media (max-width: 599px) {
     .sinais-nota { margin-top: 18px; padding: 14px 16px; font-size: .88rem; }
@@ -1402,8 +1397,6 @@ body.sem-pendencias .previa-faixa { display: none; }
     .secao-etapas .etapa-arte { aspect-ratio: 2.3; }
     /* Os dois cartões dos lados com a mesma altura, para o conjunto ficar simétrico em volta do destaque. */
     .secao-etapas .etapa:not(.etapa-destaque) { min-height: clamp(390px, 33vw, 420px); }
-    /* O botão e o link "Ver os sinais" cabem lado a lado na coluna do texto. */
-    .hero-acoes { max-width: none; }
 }
 
 /* ---------- Sobre ---------- */

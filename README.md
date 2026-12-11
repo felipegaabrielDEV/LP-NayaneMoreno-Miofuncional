@@ -69,7 +69,7 @@ Da Dra. Nayane:
 - [ ] Fotos do espaço de brincar (escalada, basquete, futebol e lousa), sem crianças ou com autorização escrita
 - [ ] Imagens do tratamento, só com autorização escrita do responsável
 - [ ] Validar as fotos ilustrativas dos sinais (geradas por IA no ChatGPT e no Gemini, uma criança diferente em cada sinal)
-- [ ] Uma logo e um ícone sem "Ortodontia" e sem o fio do aparelho (hoje: nome em texto e favicon provisório)
+- [ ] Uma logo sem "Ortodontia" (hoje: nome em texto). O favicon é o mesmo da Ortodontia, a pedido do Felipe em 11/12/2026
 - [ ] Confirmar o CNPJ na política de privacidade (é o mesmo da Ortodontia)
 - [ ] Confirmar endereço e horário para este site (hoje: os mesmos do site de Ortodontia)
 - [ ] Confirmar a autorização do fabricante para usar a marca Myobrace no site
