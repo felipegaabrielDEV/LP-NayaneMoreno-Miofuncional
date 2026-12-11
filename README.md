@@ -88,7 +88,7 @@ Do Felipe:
 - [ ] Definir como o perfil do Google e a bio do Instagram vão apontar para os dois sites
 
 Da agência:
-- [ ] Conferir a norma do CFO e do CRO-SE sobre imagens de crianças geradas por IA em publicidade (o bloco leva "Imagens ilustrativas")
+- [ ] Conferir a norma do CFO e do CRO-SE sobre imagens de crianças geradas por IA em publicidade e se o aviso "Imagens ilustrativas" precisa voltar (retirado do bloco dos sinais a pedido do Felipe em 11/12/2026; o estilo `.nota-ilustrativa` continua no CSS)
 - [ ] Conferir a norma do CFO e do CRO-SE por escrito (nome do tratamento, fronteira com a Fonoaudiologia e com a Fisioterapia, imagens e depoimentos)
 - [ ] Quando o domínio entrar: trocar a `<base>` da `404.html` para `/`, criar `CNAME`, `robots.txt` e `sitemap.xml` e pôr o `canonical`
 - [ ] Atualizar o estado no `CLAUDE.md` e, no `padrao-tecnico.md`, os eventos usados (`click_whatsapp`, sem telefone com hash, como na Ortodontia)
