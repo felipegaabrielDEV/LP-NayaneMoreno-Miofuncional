@@ -82,7 +82,7 @@ Do Felipe:
 - [ ] Definir o domínio (og:url, og:image, CNAME). O cartão de compartilhamento 1200 × 630 px já existe (`assets/compartilhar/compartilhar-20261211.jpg`) e usa o endereço do GitHub Pages
 - [ ] Criar o contêiner do Google Tag Manager (ou decidir usar o da Ortodontia)
 - [ ] Criar os cinco links da Tintim deste projeto (Bio, Perfil do Google, Meta Ads, Google Ads e origem não identificada). Nunca usar os da Ortodontia
-- [ ] Decidir se o site pode citar a Ortodontia (e o contrário)
+- [ ] Decidir se o site pode citar a Ortodontia (e o contrário). Já existe um vínculo: o botão "Voltar ao site" da 404 leva à página de links da Ortodontia, a pedido do Felipe em 14/12/2026
 - [ ] Decidir se a mensagem do WhatsApp leva as respostas do formulário pelo link da Tintim, como na Ortodontia (`ENVIAR_RESPOSTAS` em `rastreio.js`)
 - [ ] Nomes de campanha e de anúncio **sem sintoma** (ex.: nada de "ronco-infantil"): `utm_campaign` e `utm_content` vão para o `dataLayer` no envio do formulário
 - [ ] Ao montar o GTM, não criar públicos de remarketing: o site nega a personalização de anúncios (site de saúde de crianças)
