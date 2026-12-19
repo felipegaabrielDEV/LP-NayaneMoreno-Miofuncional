@@ -39,7 +39,7 @@ HTML, CSS e JavaScript puros, sem framework nem build, publicados pelo GitHub Pa
 
 **Seções da página, em ordem:** topo (pergunta para a família) · faixa de atalhos · Sinais para observar · Mitos comuns · Como é a avaliação · O tratamento em três etapas · Trabalho em conjunto (fono, fisioterapia respiratória, otorrino) · Sobre a Dra. · Consultório · Localização · Perguntas frequentes · Chamada final · Rodapé.
 
-**O que mudou em relação à Ortodontia:** o fio e o bráquete viraram uma onda (respiração); a logo com dente e fio saiu e ficou só o nome em texto; saíram convênios, avaliações do Google (Elfsight), antes e depois e depoimento; entraram sinais, mitos, etapas e equipe; o formulário pergunta a faixa de idade no lugar de "quem vai usar o aparelho" e convênio.
+**O que mudou em relação à Ortodontia:** o fio e o bráquete viraram uma onda (respiração); a logo com dente e fio saiu e ficou só o nome em texto; saíram convênios, antes e depois e depoimento; entraram sinais, mitos, etapas e equipe; o formulário pergunta a faixa de idade no lugar de "quem vai usar o aparelho" e convênio.
 
 ## Como rodar localmente
 
@@ -90,6 +90,7 @@ Do Felipe:
 
 Da agência:
 - [ ] Conferir a norma do CFO e do CRO-SE sobre imagens de crianças geradas por IA em publicidade e se o aviso "Imagens ilustrativas" precisa voltar (retirado do bloco dos sinais a pedido do Felipe em 11/12/2026; o estilo `.nota-ilustrativa` continua no CSS)
+- [ ] Confirmar com a Dra. Nayane se as avaliações do Google do consultório podem aparecer neste site (o bloco entrou a pedido do Felipe, com o mesmo widget da Ortodontia; as avaliações podem citar outros tratamentos). Se ela não liberar, apagar a seção `#avaliacoes`, a categoria "Avaliações do Google" do aviso de cookies e o bloco no fim do `script.js`
 - [ ] Conferir a norma do CFO e do CRO-SE por escrito (nome do tratamento, fronteira com a Fonoaudiologia e com a Fisioterapia, imagens e depoimentos)
 - [ ] Quando o domínio entrar: trocar a `<base>` da `404.html` para `/`, criar `CNAME`, `robots.txt` e `sitemap.xml` e pôr o `canonical`
 - [ ] Atualizar o estado no `CLAUDE.md` e, no `padrao-tecnico.md`, os eventos usados (`click_whatsapp`, sem telefone com hash, como na Ortodontia)

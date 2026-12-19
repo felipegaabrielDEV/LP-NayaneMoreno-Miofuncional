@@ -1462,3 +1462,12 @@ body.sem-pendencias .previa-faixa { display: none; }
     .secao-etapas .etapa-arte { aspect-ratio: 1.6; }
 }
 
+/* Avaliações do Google (widget Elfsight, cores configuradas no painel do Elfsight com os tokens do site) */
+.avaliacoes { display: grid; gap: 20px; }
+.avaliacoes h2 { font-size: 1.5rem; margin: 0; }
+.avaliacoes-moldura { min-height: 360px; padding: 12px; border: 1px solid var(--menta-2); border-radius: var(--raio); background: var(--fundo); } /* min-height evita salto de layout enquanto o widget carrega */
+.avaliacoes-moldura iframe { max-width: 100%; }
+
+.avaliacoes-reserva { display: grid; justify-items: center; gap: 18px; padding: 44px 16px; text-align: center; }
+.avaliacoes-reserva p { margin: 0; max-width: 46ch; color: var(--texto); font-size: .95rem; line-height: 1.6; }
+.avaliacoes-reserva .link-cookies { color: var(--botao); font-weight: 600; }

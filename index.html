@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/profissional/dra-nayane-topo-900.webp" imagesrcset="assets/profissional/dra-nayane-topo-560.webp 560w, assets/profissional/dra-nayane-topo-900.webp 900w" imagesizes="(min-width: 1024px) 460px, 86vw">
-    <link rel="stylesheet" href="styles.css?v=20261219-01">
+    <link rel="stylesheet" href="styles.css?v=20261219-02">
 </head>
 <body>
 
@@ -599,6 +599,32 @@
         </div>
     </section>
 
+    <!-- =========================== AVALIAÇÕES (condicionado) =========================== -->
+    <!-- AVALIAÇÕES DO GOOGLE (widget Elfsight), liberado pela Dra. Nayane para o site de Ortodontia; para a Miofuncional foi pedido pelo Felipe (a confirmar com ela). Cores e idioma configurados no painel do Elfsight.
+         O widget é conteúdo de terceiro (Google e Elfsight) e só carrega com a permissão "Avaliações do Google" do aviso de cookies.
+         Quem aceita vê as avaliações direto, sem clique extra; quem recusa vê o quadro de reserva abaixo, com o link do perfil no Google.
+         O carregamento fica em script.js (bloco "Avaliações do Google"). Pendente: norma do CFO conferida.
+         As avaliações são do perfil do consultório e podem citar outros tratamentos (ver o aviso azul abaixo).
+         ID do widget (conta Elfsight só da Nayane; não reutilizar o ID de outros clientes): 34214394-b603-4c9b-b271-f203c15749db -->
+    <section class="secao-curta" id="avaliacoes" aria-labelledby="avaliacoes-titulo">
+        <div class="container">
+            <div class="avaliacoes">
+                <div>
+                    <span class="rotulo">Avaliações</span>
+                    <h2 id="avaliacoes-titulo">O que os pacientes dizem no Google</h2>
+                    <span class="pend pend-validar pend-bloco">[VALIDAR com a Dra. Nayane: as avaliações são do perfil do consultório e podem falar de outros tratamentos, não só da miofuncional. Confirmar se podem aparecer neste site e conferir a norma do CFO e do CRO-SE.]</span>
+                </div>
+                <div class="avaliacoes-moldura" data-avaliacoes-widget>
+                    <!-- Reserva: some assim que o widget carrega -->
+                    <div class="avaliacoes-reserva" data-avaliacoes-reserva>
+                        <p>As avaliações aparecem aqui quando você permite o conteúdo do Google nas <button type="button" class="link-cookies" data-consent-open>preferências de cookies</button>. Você também pode lê-las direto no Google.</p>
+                        <a class="botao botao-contorno" href="https://www.google.com/maps/place/Dra.+Nayane+Moreno+Dentista+-+Consult%C3%B3rio+Odontol%C3%B3gico+em+Aracaju/@-10.919549,-37.0539782,17z/data=!3m1!4b1!4m6!3m5!1s0x71ab3a88184b0cb:0xc2eadc6f48c56f93!8m2!3d-10.9195543!4d-37.0513979!16s%2Fg%2F11lfg9tw98" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Ver as avaliações no Google</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- =========================== DÚVIDAS =========================== -->
     <section class="secao secao-menta" id="duvidas" aria-labelledby="duvidas-titulo">
         <div class="container duvidas">
@@ -761,10 +787,10 @@
 </div>
 
 <!-- Aviso de cookies (consent.js): aparece até a pessoa escolher e reabre por "Preferências de cookies".
-     Nenhuma ferramenta de medição ou de anúncio roda antes da escolha. Sem a categoria "Avaliações do Google" da Ortodontia. -->
+     Nenhuma ferramenta de medição ou de anúncio roda antes da escolha. Inclui a categoria "Avaliações do Google" (widget do Elfsight), igual ao da Ortodontia. -->
 <div class="cookie-aviso" id="aviso-cookies" role="dialog" aria-modal="false" aria-labelledby="cookie-titulo" aria-describedby="cookie-texto" hidden>
     <p class="cookie-titulo" id="cookie-titulo">Sua privacidade</p>
-    <p class="cookie-texto" id="cookie-texto">Usamos cookies para medir as visitas ao site e os anúncios da Dra. Nayane. Você escolhe o que aceita. <a href="politica-de-privacidade.html">Saiba mais</a>.</p>
+    <p class="cookie-texto" id="cookie-texto">Usamos cookies para medir as visitas ao site, medir os anúncios da Dra. Nayane e mostrar as avaliações do Google. Você escolhe o que aceita. <a href="politica-de-privacidade.html">Saiba mais</a>.</p>
     <div class="cookie-opcoes" hidden>
         <label class="cookie-opcao">
             <input type="checkbox" id="cookie-estatistica">
@@ -773,6 +799,10 @@
         <label class="cookie-opcao">
             <input type="checkbox" id="cookie-marketing">
             <span><strong>Marketing</strong>Google e Meta (Facebook e Instagram), para medir os resultados dos anúncios.</span>
+        </label>
+        <label class="cookie-opcao">
+            <input type="checkbox" id="cookie-externo">
+            <span><strong>Avaliações do Google</strong>Quadro do Elfsight que mostra as avaliações do perfil da Dra. no Google.</span>
         </label>
     </div>
     <div class="cookie-acoes">
@@ -786,10 +816,10 @@
 <!-- Ordem importa (a mesma da Ortodontia): eventos.js cria window.nayaneTrack; consent.js cria window.nmConsent; script.js
      monta os links do WhatsApp; rastreio.js reconhece a origem da visita (precisa vir antes do lead-form.js);
      lead-form.js abre o formulário nos botões do WhatsApp. -->
-<script src="eventos.js?v=20261219-01" defer></script>
-<script src="consent.js?v=20261219-01" defer></script>
-<script src="script.js?v=20261219-01" defer></script>
-<script src="rastreio.js?v=20261219-01" defer></script>
-<script src="lead-form.js?v=20261219-01" defer></script>
+<script src="eventos.js?v=20261219-02" defer></script>
+<script src="consent.js?v=20261219-02" defer></script>
+<script src="script.js?v=20261219-02" defer></script>
+<script src="rastreio.js?v=20261219-02" defer></script>
+<script src="lead-form.js?v=20261219-02" defer></script>
 </body>
 </html>

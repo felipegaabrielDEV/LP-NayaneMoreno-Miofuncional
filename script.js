@@ -2,7 +2,7 @@
    Dra. Nayane Moreno — Tratamento Miofuncional — interações da página
    Base: o script.js do site de Ortodontia (versão b3ae086). Menu, links do WhatsApp, FAQ, galeria do consultório,
    fotos ampliadas, revelar ao rolar, números do topo e o botão "ocultar pendências" da prévia.
-   Saíram as partes que só existem na Ortodontia (abas da evolução do caso e avaliações do Google).
+   Saíram as abas da evolução do caso (só existem na Ortodontia). As avaliações do Google (Elfsight) ficam no fim deste arquivo.
    O formulário antes do WhatsApp fica em lead-form.js, os eventos em eventos.js
    e o aviso de cookies em consent.js.
    ========================================================================== */
@@ -314,4 +314,35 @@
 
     const ano = document.querySelector("[data-ano]");
     if (ano) ano.textContent = new Date().getFullYear();
+
+    /* Avaliações do Google (Elfsight)
+       O widget é conteúdo de terceiro e só carrega com a permissão "Avaliações do Google" do aviso de cookies
+       (consent.js, chave "e"). Com a permissão, o script é baixado quando a seção chega perto da tela (400 px antes),
+       para não pesar a abertura do site. Sem a permissão, fica o quadro de reserva com o link para o Google.
+       Se a pessoa permitir depois, pelo aviso, o widget carrega na hora (evento "nm:consent"). */
+    const molduraAval = document.querySelector("[data-avaliacoes-widget]");
+    if (molduraAval) {
+        let pedido = false;
+        const carregarAvaliacoes = () => {
+            if (pedido) return;
+            pedido = true;
+            const loader = document.createElement("script");
+            loader.src = "https://elfsightcdn.com/platform.js";
+            loader.async = true;
+            document.head.appendChild(loader);
+            const widget = document.createElement("div");
+            widget.className = "elfsight-app-34214394-b603-4c9b-b271-f203c15749db";
+            widget.setAttribute("data-elfsight-app-lazy", "");
+            molduraAval.querySelector("[data-avaliacoes-reserva]")?.remove();
+            molduraAval.appendChild(widget);
+        };
+        const quandoPerto = () => {
+            if (!("IntersectionObserver" in window)) return carregarAvaliacoes();
+            const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { obs.disconnect(); carregarAvaliacoes(); } }, { rootMargin: "400px 0px" });
+            obs.observe(molduraAval);
+        };
+        const permitido = () => { const c = window.nmConsent?.ler(); return !!(c && c.v === 1 && c.e); };
+        if (permitido()) quandoPerto();
+        document.addEventListener("nm:consent", ev => { if (ev.detail?.e) quandoPerto(); });
+    }
 })();
