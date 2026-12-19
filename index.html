@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/profissional/dra-nayane-topo-900.webp" imagesrcset="assets/profissional/dra-nayane-topo-560.webp 560w, assets/profissional/dra-nayane-topo-900.webp 900w" imagesizes="(min-width: 1024px) 460px, 86vw">
-    <link rel="stylesheet" href="styles.css?v=20261211-05">
+    <link rel="stylesheet" href="styles.css?v=20261219-01">
 </head>
 <body>
 
@@ -423,9 +423,11 @@
                 <p>Cada etapa trabalha uma função. A ordem, o ritmo e a duração dependem da avaliação de cada criança.</p>
             </header>
 
+            <!-- Fotos ilustrativas, geradas por IA (nenhuma é de paciente), uma criança diferente em cada etapa. Pasta assets/etapas,
+                 proporção 3:2 (600 e 900 px). Para trocar uma foto, mantenha o nome e a proporção. -->
             <div class="etapas">
                 <article class="etapa revelar">
-                    <div class="etapa-arte"><span class="etapa-num">ETAPA 01</span><svg aria-hidden="true"><use href="#i-respira"/></svg></div>
+                    <div class="etapa-arte"><img src="assets/etapas/etapa-01-respiracao-600.webp" srcset="assets/etapas/etapa-01-respiracao-600.webp 600w, assets/etapas/etapa-01-respiracao-900.webp 900w" sizes="(min-width: 1024px) 380px, (min-width: 600px) 46vw, 88vw" width="900" height="600" loading="lazy" decoding="async" alt="Menina deitada no tapete, de olhos e boca fechados, com a mão na barriga, respirando com calma"><span class="etapa-num">ETAPA 01</span></div>
                     <span class="etapa-tag">Respiração</span>
                     <h3>Respiração</h3>
                     <p>Exercícios que trabalham a respiração pelo nariz.</p>
@@ -438,7 +440,7 @@
                         <path d="M36 25 L45 9" stroke="#16AD8E" stroke-width="5" stroke-linecap="round"/>
                         <path d="M52 39 L66 29" stroke="#16AD8E" stroke-width="5" stroke-linecap="round"/>
                     </svg>
-                    <div class="etapa-arte"><span class="etapa-num">ETAPA 02</span><svg aria-hidden="true"><use href="#i-lingua"/></svg></div>
+                    <div class="etapa-arte"><img src="assets/etapas/etapa-02-lingua-600.webp" srcset="assets/etapas/etapa-02-lingua-600.webp 600w, assets/etapas/etapa-02-lingua-900.webp 900w" sizes="(min-width: 1024px) 380px, (min-width: 600px) 46vw, 88vw" width="900" height="600" loading="lazy" decoding="async" alt="Menino sorrindo, de boca aberta, fazendo um exercício com a ponta da língua levantada"><span class="etapa-num">ETAPA 02</span></div>
                     <span class="etapa-tag">Língua e arcada</span>
                     <h3>Postura da língua e desenvolvimento da arcada</h3>
                     <p>Exercícios para a língua encontrar a posição de repouso e para acompanhar o crescimento da arcada.</p>
@@ -449,7 +451,7 @@
                 </article>
 
                 <article class="etapa revelar">
-                    <div class="etapa-arte"><span class="etapa-num">ETAPA 03</span><svg aria-hidden="true"><use href="#i-arcada"/></svg></div>
+                    <div class="etapa-arte"><img src="assets/etapas/etapa-03-degluticao-600.webp" srcset="assets/etapas/etapa-03-degluticao-600.webp 600w, assets/etapas/etapa-03-degluticao-900.webp 900w" sizes="(min-width: 1024px) 380px, (min-width: 600px) 46vw, 88vw" width="900" height="600" loading="lazy" decoding="async" alt="Menina de óculos tomando água em um copo transparente, à mesa da cozinha"><span class="etapa-num">ETAPA 03</span></div>
                     <span class="etapa-tag">Deglutição</span>
                     <h3>Deglutição e acompanhamento</h3>
                     <p>Ajuste da forma de engolir e acompanhamento do alinhamento dos dentes, com uma fase de contenção no fim.</p>
@@ -458,7 +460,7 @@
             <p class="nota-pequena">A indicação de cada etapa, a duração e a frequência das consultas dependem da avaliação de cada caso.</p>
             <div class="nota-centro">
                 <span class="pend pend-validar pend-bloco">A validar: as três etapas, o aparelho removível e a citação da Myobrace (credenciamento informado pela Dra.).</span>
-                <span class="pend pend-bloco">[PENDENTE: imagens do tratamento, só com autorização]</span>
+                <span class="pend pend-bloco">[PENDENTE: imagens reais do tratamento, só com autorização escrita. As fotos acima são ilustrativas, geradas por IA.]</span>
                 <p>Quer entender se o seu filho precisa de alguma dessas etapas?</p>
                 <a class="botao botao-destaque" href="#" data-wa data-wa-origin="etapas"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Agendar avaliação<span class="so-largo"> pelo WhatsApp</span></span></a>
             </div>
@@ -784,10 +786,10 @@
 <!-- Ordem importa (a mesma da Ortodontia): eventos.js cria window.nayaneTrack; consent.js cria window.nmConsent; script.js
      monta os links do WhatsApp; rastreio.js reconhece a origem da visita (precisa vir antes do lead-form.js);
      lead-form.js abre o formulário nos botões do WhatsApp. -->
-<script src="eventos.js?v=20261211-05" defer></script>
-<script src="consent.js?v=20261211-05" defer></script>
-<script src="script.js?v=20261211-05" defer></script>
-<script src="rastreio.js?v=20261211-05" defer></script>
-<script src="lead-form.js?v=20261211-05" defer></script>
+<script src="eventos.js?v=20261219-01" defer></script>
+<script src="consent.js?v=20261219-01" defer></script>
+<script src="script.js?v=20261219-01" defer></script>
+<script src="rastreio.js?v=20261219-01" defer></script>
+<script src="lead-form.js?v=20261219-01" defer></script>
 </body>
 </html>
