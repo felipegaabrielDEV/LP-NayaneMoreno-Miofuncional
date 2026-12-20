@@ -4,10 +4,11 @@
    A escolha fica salva só no navegador da pessoa (localStorage "nm_consent"):
      a = estatística (Google Analytics e Microsoft Clarity)
      m = marketing (Google Ads e Meta)
-     e = conteúdo externo (widget das avaliações do Google, do Elfsight)
+     e = conteúdo externo: fica sempre false neste site (não há widget de terceiros, como as avaliações do Google
+         do site de Ortodontia). A chave continua no registro para o formato ser o mesmo dos dois sites.
    Ao escolher, o script atualiza o Modo de Consentimento, avisa o GTM com o
    evento consent_update e avisa o resto da página com o evento "nm:consent"
-   (é ele que libera o widget das avaliações, em script.js).
+   (rastreio.js usa esse evento para rever o que guarda da visita).
    Pelo rodapé ("Preferências de cookies") a pessoa revê a escolha. Ao retirar
    uma permissão que tinha dado, os cookies daquela categoria são apagados e a
    página recarrega, para as ferramentas pararem de vez.
@@ -21,14 +22,13 @@
     const opcoes = aviso.querySelector(".cookie-opcoes");
     const estatistica = document.getElementById("cookie-estatistica");
     const marketing = document.getElementById("cookie-marketing");
-    const externo = document.getElementById("cookie-externo");
     const botao = nome => aviso.querySelector(`[data-consent="${nome}"]`);
     const gtag = window.gtag || function () { (window.dataLayer = window.dataLayer || []).push(arguments); };
 
     const ler = () => {
         try { return JSON.parse(localStorage.getItem(CHAVE) || "null"); } catch (erro) { return null; }
     };
-    // Outros scripts (avaliações do Google) consultam a escolha por aqui.
+    // Outros scripts consultam a escolha por aqui.
     window.nmConsent = { ler };
 
     function apagarCookies(prefixos) {
@@ -90,16 +90,16 @@
 
     aviso.addEventListener("click", evento => {
         const acao = evento.target.closest("[data-consent]")?.dataset.consent;
-        if (acao === "aceitar") salvar(true, true, true);
+        if (acao === "aceitar") salvar(true, true, false);
         if (acao === "recusar") salvar(false, false, false);
-        if (acao === "salvar") salvar(estatistica.checked, marketing.checked, externo.checked);
+        if (acao === "salvar") salvar(estatistica.checked, marketing.checked, false);
         if (acao === "personalizar") {
             mostrar(true);
             estatistica.focus();
         }
     });
 
-    // "Preferências de cookies" (rodapé, política de privacidade e bloco das avaliações) reabre o aviso
+    // "Preferências de cookies" (rodapé e política de privacidade) reabre o aviso
     // com a escolha atual marcada.
     document.addEventListener("click", evento => {
         if (!evento.target.closest("[data-consent-open]")) return;
@@ -107,7 +107,6 @@
         const atual = ler() || {};
         estatistica.checked = !!atual.a;
         marketing.checked = !!atual.m;
-        externo.checked = !!atual.e;
         mostrar(true);
         estatistica.focus();
     });

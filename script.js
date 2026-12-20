@@ -316,10 +316,10 @@
     if (ano) ano.textContent = new Date().getFullYear();
 
     /* Avaliações do Google (Elfsight)
-       O widget é conteúdo de terceiro e só carrega com a permissão "Avaliações do Google" do aviso de cookies
-       (consent.js, chave "e"). Com a permissão, o script é baixado quando a seção chega perto da tela (400 px antes),
-       para não pesar a abertura do site. Sem a permissão, fica o quadro de reserva com o link para o Google.
-       Se a pessoa permitir depois, pelo aviso, o widget carrega na hora (evento "nm:consent"). */
+       Decisão do Felipe (20/12/2026): o quadro aparece para todo mundo, sem depender do aviso de cookies.
+       O script do Elfsight só é baixado quando a seção chega perto da tela (400 px antes), para não pesar a abertura
+       do site. Se o navegador ou um bloqueador impedir o carregamento, fica o quadro de reserva com o link para o Google.
+       Para voltar a pedir permissão, veja o histórico do git (commit "Publica o bloco de avaliações do Google"). */
     const molduraAval = document.querySelector("[data-avaliacoes-widget]");
     if (molduraAval) {
         let pedido = false;
@@ -341,8 +341,6 @@
             const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) { obs.disconnect(); carregarAvaliacoes(); } }, { rootMargin: "400px 0px" });
             obs.observe(molduraAval);
         };
-        const permitido = () => { const c = window.nmConsent?.ler(); return !!(c && c.v === 1 && c.e); };
-        if (permitido()) quandoPerto();
-        document.addEventListener("nm:consent", ev => { if (ev.detail?.e) quandoPerto(); });
+        quandoPerto();
     }
 })();

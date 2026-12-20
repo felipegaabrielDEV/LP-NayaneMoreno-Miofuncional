@@ -90,6 +90,7 @@ Do Felipe:
 
 Da agência:
 - [ ] Conferir a norma do CFO e do CRO-SE sobre imagens de crianças geradas por IA em publicidade e se o aviso "Imagens ilustrativas" precisa voltar (retirado do bloco dos sinais a pedido do Felipe em 11/12/2026; o estilo `.nota-ilustrativa` continua no CSS)
+- [ ] **Decisão do Felipe (20/12/2026):** as avaliações do Google aparecem para todos, sem depender do aviso de cookies. O Elfsight e o Google recebem dados técnicos da visita (IP, navegador) mesmo de quem recusou os cookies. A política de privacidade já avisa disso. Conferir com a norma e, se preciso, com o jurídico antes do lançamento; para voltar a pedir permissão, ver o histórico do git (commit "Publica o bloco de avaliações do Google")
 - [ ] Confirmar com a Dra. Nayane se as avaliações do Google do consultório podem aparecer neste site (o bloco entrou a pedido do Felipe, com o mesmo widget da Ortodontia; as avaliações podem citar outros tratamentos). Se ela não liberar, apagar a seção `#avaliacoes`, a categoria "Avaliações do Google" do aviso de cookies e o bloco no fim do `script.js`
 - [ ] Conferir a norma do CFO e do CRO-SE por escrito (nome do tratamento, fronteira com a Fonoaudiologia e com a Fisioterapia, imagens e depoimentos)
 - [ ] Quando o domínio entrar: trocar a `<base>` da `404.html` para `/`, criar `CNAME`, `robots.txt` e `sitemap.xml` e pôr o `canonical`
