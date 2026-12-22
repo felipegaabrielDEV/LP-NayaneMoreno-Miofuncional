@@ -65,7 +65,7 @@ Da Dra. Nayane:
 - [ ] Apresentação nas palavras dela: por que se dedica à Miofuncional e como é o atendimento às crianças
 - [ ] Como descrever cada parceria (fono, fisioterapia respiratória, otorrino) e se os nomes dos profissionais podem aparecer
 - [ ] Duração média do tratamento, em palavras dela e sem prometer prazo
-- [ ] Se os convênios do consultório cobrem o tratamento miofuncional. O cartão "Particular ou convênio" do topo (SulAmérica, Amil, Petrobras e Porto Seguro) já está no site, igual ao da Ortodontia, a pedido do Felipe; se não cobrirem, apagar o cartão e a linha do topo (a pergunta do formulário e a resposta do FAQ só voltam se cobrirem)
+- [x] Convênios: a Dra. informou em 22/12/2026 que o atendimento miofuncional é só particular. O cartão "Particular ou convênio" do topo saiu, o FAQ responde que é particular e as logos foram apagadas
 - [ ] Autorização das operadoras para o uso das marcas no topo (SulAmérica, Amil, Petrobras e Porto Seguro)
 - [ ] Fotos do espaço de brincar (escalada, basquete, futebol e lousa), sem crianças ou com autorização escrita
 - [ ] Imagens do tratamento, só com autorização escrita do responsável
@@ -92,6 +92,7 @@ Da agência:
 - [ ] Conferir a norma do CFO e do CRO-SE sobre imagens de crianças geradas por IA em publicidade e se o aviso "Imagens ilustrativas" precisa voltar (retirado do bloco dos sinais a pedido do Felipe em 11/12/2026; o estilo `.nota-ilustrativa` continua no CSS)
 - [ ] **Decisão do Felipe (20/12/2026):** as avaliações do Google aparecem para todos, sem depender do aviso de cookies. O Elfsight e o Google recebem dados técnicos da visita (IP, navegador) mesmo de quem recusou os cookies. A política de privacidade já avisa disso. Conferir com a norma e, se preciso, com o jurídico antes do lançamento; para voltar a pedir permissão, ver o histórico do git (commit "Publica o bloco de avaliações do Google")
 - [ ] Confirmar com a Dra. Nayane se as avaliações do Google do consultório podem aparecer neste site (o bloco entrou a pedido do Felipe, com o mesmo widget da Ortodontia; as avaliações podem citar outros tratamentos). Se ela não liberar, apagar a seção `#avaliacoes`, a categoria "Avaliações do Google" do aviso de cookies e o bloco no fim do `script.js`
+- [ ] Textos aplicados a pedido da Dra. em 22/12/2026, a conferir com a norma: "é possível diagnosticar a causa do ronco" (diagnóstico de ronco é ato médico, e o card que mandava ao otorrino saiu a pedido dela) e "para evitar cirurgias ou tratamentos mais complexos" (pode ser lido como promessa de resultado)
 - [ ] Conferir a norma do CFO e do CRO-SE por escrito (nome do tratamento, fronteira com a Fonoaudiologia e com a Fisioterapia, imagens e depoimentos)
 - [ ] Quando o domínio entrar: trocar a `<base>` da `404.html` para `/`, criar `CNAME`, `robots.txt` e `sitemap.xml` e pôr o `canonical`
 - [ ] Atualizar o estado no `CLAUDE.md` e, no `padrao-tecnico.md`, os eventos usados (`click_whatsapp`, sem telefone com hash, como na Ortodontia)

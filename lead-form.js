@@ -98,8 +98,7 @@
         if (alvo.tagName === "INPUT") alvo.addEventListener("blur", () => { if (alvo.value) marcarErro(nome, !regras[nome]()); });
     });
 
-    /* [PENDENTE: pergunta sobre convênio. Só volta se a Dra. confirmar que os planos cobrem o tratamento miofuncional.
-       O código do site de Ortodontia (pergunta "Vai usar convênio?" e "Qual convênio?") pode ser copiado de lá.] */
+    /* Sem pergunta de convênio: a Dra. informou (22/12/2026) que o atendimento miofuncional é só particular. */
 
     // Início do formulário: primeira alteração em qualquer campo, uma vez por abertura
     let origemBotao = "sem_posicao";
