@@ -1313,22 +1313,48 @@ body.sem-pendencias .previa-faixa { display: none; }
 .equipe-grade { display: grid; gap: 28px; }
 .secao-equipe .cabeca { margin: 0 auto; text-align: center; }
 .secao-equipe .cabeca p { margin-bottom: 0; }
-.equipe { list-style: none; margin: 0; padding: 8px 20px; border: 1px solid var(--borda); border-radius: 26px; background: var(--fundo); box-shadow: var(--sombra-p); }
-.equipe li { position: relative; display: flex; align-items: flex-start; gap: 18px; padding: 22px 0; }
-.equipe li + li::after { content: ""; position: absolute; top: 0; left: 74px; right: 0; height: 1px; background: var(--borda); }
-.equipe li:not(:last-child)::before { content: ""; position: absolute; left: 27px; top: 78px; bottom: -22px; width: 2px; background: var(--menta-2); }
+.equipe { list-style: none; margin: 0; padding: 8px; border: 1px solid var(--borda); border-radius: 26px; background: var(--fundo); box-shadow: var(--sombra-p); }
+.equipe li { position: relative; display: flex; align-items: flex-start; gap: 18px; padding: 22px 11px; border: 1px solid transparent; border-radius: 20px; }
+.equipe li + li::after { content: ""; position: absolute; top: -1px; left: 85px; right: 11px; height: 1px; background: var(--borda); transition: opacity .35s var(--ease); }
+.equipe li:not(:last-child)::before { content: ""; position: absolute; z-index: 1; left: 38px; top: 78px; bottom: -24px; width: 2px; background: var(--menta-2); }
 .equipe-icone { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--menta-2); background: var(--branco); box-shadow: var(--sombra-p); }
 .equipe-icone svg { width: 28px; height: 28px; color: var(--botao); }
 .equipe h3 { margin: 2px 0 6px; color: var(--tinta); font-size: 1.1rem; }
 .equipe p { margin: 0; color: var(--texto); font-size: .95rem; }
+/* Destaque igual ao do "Passo a passo": a linha sobe, acende com brilho verde, o círculo cresce e o ícone dá um pulinho.
+   No computador é o hover. No celular e no tablet (sem mouse), acende a linha que passa pelo meio da tela (.em-foco, script.js).
+   Usa "translate" para não brigar com o transform da entrada (.revelar). */
+.js .equipe li.revelar { transition: opacity .7s var(--ease), transform .7s var(--ease), translate .35s var(--ease), background-color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
+.equipe-icone { transition: scale .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease); }
+.equipe-icone svg { transition: color .35s var(--ease); }
+@media (hover: hover) {
+    .equipe li:hover { z-index: 2; translate: 0 -4px; background: var(--branco); border-color: #16AD8E99; box-shadow: 0 0 0 1px #16AD8E40, 0 0 26px #16AD8E40, 0 22px 40px -22px #0F3F3680; }
+    .equipe li:hover::after, .equipe li:hover + li::after { opacity: 0; }
+    .equipe li:hover:not(:last-child)::before { margin-bottom: -4px; }
+    .equipe li:hover .equipe-icone { scale: 1.1; background: var(--botao); border-color: var(--marca); box-shadow: 0 12px 22px -10px #0F3F36B3; }
+    .equipe li:hover .equipe-icone svg { color: #fff; animation: icone-pulo .55s var(--ease); }
+}
+@media (hover: none) {
+    .equipe li.em-foco { z-index: 2; translate: 0 -4px; background: var(--branco); border-color: #16AD8E99; box-shadow: 0 0 0 1px #16AD8E40, 0 0 26px #16AD8E40, 0 22px 40px -22px #0F3F3680; }
+    .equipe li.em-foco::after, .equipe li.em-foco + li::after { opacity: 0; }
+    .equipe li.em-foco:not(:last-child)::before { margin-bottom: -4px; }
+    .equipe li.em-foco .equipe-icone { scale: 1.1; background: var(--botao); border-color: var(--marca); box-shadow: 0 12px 22px -10px #0F3F36B3; }
+    .equipe li.em-foco .equipe-icone svg { color: #fff; animation: icone-pulo .55s var(--ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .equipe li:hover, .equipe li.em-foco { translate: none; }
+    .equipe li:hover .equipe-icone, .equipe li.em-foco .equipe-icone { scale: 1; }
+    .equipe li:hover .equipe-icone svg, .equipe li.em-foco .equipe-icone svg { animation: none; }
+}
 .equipe-nota { margin: 0; padding-left: 16px; border-left: 3px solid var(--marca); color: var(--texto); font-size: .9rem; }
 .equipe-nota .pend { margin-top: 10px; }
 @media (min-width: 1024px) {
     .equipe-grade { grid-template-columns: 1fr 1.08fr; gap: 24px 72px; }
     .secao-equipe .cabeca { grid-row: 1 / 3; align-self: center; margin: 0; text-align: left; }
-    .equipe { grid-column: 2; padding: 14px 34px; }
-    .equipe li { padding: 28px 0; gap: 22px; }
-    .equipe li:not(:last-child)::before { top: 84px; bottom: -28px; }
+    .equipe { grid-column: 2; padding: 12px; }
+    .equipe li { padding: 28px 21px; gap: 22px; }
+    .equipe li + li::after { left: 99px; right: 21px; }
+    .equipe li:not(:last-child)::before { left: 48px; top: 84px; bottom: -30px; }
     .equipe-nota { grid-column: 2; margin-left: 34px; }
 }
 

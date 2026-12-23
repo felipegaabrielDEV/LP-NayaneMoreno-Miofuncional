@@ -231,11 +231,11 @@
         contadores.forEach(el => obsNum.observe(el));
     }
 
-    /* ---------- Passo a passo no celular: a etapa no meio da tela "acende" ----------
+    /* ---------- "Passo a passo" e "Trabalho em conjunto" no celular: o item no meio da tela "acende" ----------
        Faz o papel do hover do desktop: conforme a pessoa rola, o cartão que passa pela faixa central da tela ganha a classe
        .em-foco (o visual está no CSS, só no celular). Com movimento reduzido o cartão não se mexe (só o brilho). */
     {
-        const etapas = [...document.querySelectorAll("#como-funciona .passo")];
+        const etapas = [...document.querySelectorAll("#como-funciona .passo, #equipe .equipe li")];
         if (etapas.length && "IntersectionObserver" in window) {
             const obsFoco = new IntersectionObserver(entradas => {
                 entradas.forEach(en => en.target.classList.toggle("em-foco", en.isIntersecting));
