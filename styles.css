@@ -220,9 +220,6 @@ body.menu-aberto { overflow: hidden; }
 .secao-curta { padding: 0 0 56px; }
 .secao-menta { background: var(--fundo); }
 .secao-areia { background: var(--fundo-2); }
-.secao-escura { background: radial-gradient(circle at 90% 0, #16AD8E33 0, transparent 45%), var(--verde); color: #D3E6E1; }
-.secao-escura h2, .secao-escura h3 { color: #fff; }
-.secao-escura h2 em { color: var(--marca); }
 .cabeca { max-width: 680px; margin-bottom: 40px; }
 .cabeca.centro { margin-inline: auto; text-align: center; }
 .cabeca.centro .rotulo { justify-content: center; }
@@ -1308,21 +1305,32 @@ body.sem-pendencias .previa-faixa { display: none; }
   .secao-etapas .etapas > :last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); }
 }
 
-/* ---------- Trabalho em equipe (seção escura) ---------- */
-.secao-escura .rotulo { color: var(--marca); }
-.secao-escura .cabeca p { color: #CFE2DD; }
-.equipe { display: grid; gap: 16px; list-style: none; margin: 0; padding: 0; }
-.equipe li { display: flex; align-items: flex-start; gap: 16px; padding: 22px 20px; border: 1px solid #16AD8E40; border-radius: 22px;
-    background: linear-gradient(145deg, #FFFFFF0F 0%, #00000029 100%); box-shadow: 0 0 0 1px #16AD8E1F, inset 0 1px 0 #FFFFFF14; }
-.equipe-icone { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; border: 1px solid #16AD8E59;
-    background: radial-gradient(circle at 35% 30%, #16AD8E40, var(--verde) 70%); box-shadow: 0 0 16px #16AD8E40; }
-.equipe-icone svg { width: 28px; height: 28px; color: var(--marca); }
-.equipe h3 { margin: 2px 0 6px; font-size: 1.06rem; }
-.equipe p { margin: 0; color: #CFE2DD; font-size: .93rem; }
-.equipe-nota { max-width: 700px; margin: 28px auto 0; color: #BFD6D0; font-size: .9rem; text-align: center; }
+/* ---------- Trabalho em conjunto ----------
+   Seção clara, só com as cores da marca: fundo branco, título em grafite (--tinta) e verde apenas nos ícones, no fio e nos
+   detalhes. Título de um lado e lista do outro, para não repetir os três cartões centralizados das outras seções.
+   O fio vertical liga as três especialidades (trabalho em conjunto). */
+.secao-equipe { background: var(--branco); }
+.equipe-grade { display: grid; gap: 28px; }
+.secao-equipe .cabeca { margin: 0 auto; text-align: center; }
+.secao-equipe .cabeca p { margin-bottom: 0; }
+.equipe { list-style: none; margin: 0; padding: 8px 20px; border: 1px solid var(--borda); border-radius: 26px; background: var(--fundo); box-shadow: var(--sombra-p); }
+.equipe li { position: relative; display: flex; align-items: flex-start; gap: 18px; padding: 22px 0; }
+.equipe li + li::after { content: ""; position: absolute; top: 0; left: 74px; right: 0; height: 1px; background: var(--borda); }
+.equipe li:not(:last-child)::before { content: ""; position: absolute; left: 27px; top: 78px; bottom: -22px; width: 2px; background: var(--menta-2); }
+.equipe-icone { position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 1px solid var(--menta-2); background: var(--branco); box-shadow: var(--sombra-p); }
+.equipe-icone svg { width: 28px; height: 28px; color: var(--botao); }
+.equipe h3 { margin: 2px 0 6px; color: var(--tinta); font-size: 1.1rem; }
+.equipe p { margin: 0; color: var(--texto); font-size: .95rem; }
+.equipe-nota { margin: 0; padding-left: 16px; border-left: 3px solid var(--marca); color: var(--texto); font-size: .9rem; }
 .equipe-nota .pend { margin-top: 10px; }
-.secao-escura .nota-centro { margin-top: 30px; }
-@media (min-width: 900px) { .equipe { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } .equipe li { flex-direction: column; } }
+@media (min-width: 1024px) {
+    .equipe-grade { grid-template-columns: 1fr 1.08fr; gap: 24px 72px; }
+    .secao-equipe .cabeca { grid-row: 1 / 3; align-self: center; margin: 0; text-align: left; }
+    .equipe { grid-column: 2; padding: 14px 34px; }
+    .equipe li { padding: 28px 0; gap: 22px; }
+    .equipe li:not(:last-child)::before { top: 84px; bottom: -28px; }
+    .equipe-nota { grid-column: 2; margin-left: 34px; }
+}
 
 /* ---------- Nome da Dra. escrito (no lugar da logo) ----------
    A logo atual tem um fio de aparelho no ícone e o texto "Ortodontia & Ortopedia Facial", então não serve para este site.
@@ -1437,24 +1445,3 @@ body.sem-pendencias .previa-faixa { display: none; }
 .avaliacoes-reserva { display: grid; justify-items: center; gap: 18px; padding: 44px 16px; text-align: center; }
 .avaliacoes-reserva p { margin: 0; max-width: 46ch; color: var(--texto); font-size: .95rem; line-height: 1.6; }
 .avaliacoes-reserva .link-cookies { color: var(--botao); font-weight: 600; }
-
-/* ---------- Trabalho em conjunto: paleta mais variada ----------
-   A seção era toda em verde. Agora o fundo é o cinza grafite da marca (--tinta), com brilhos suaves em rosado e verde-sálvia
-   (os tons da blusa da Dra. e das fotos), e cada especialidade ganha o seu acento: rosado (fono), verde da marca (fisio)
-   e areia (otorrino). Vem por último de propósito e substitui as regras da seção escura só aqui (#equipe). */
-#equipe { background: radial-gradient(circle at 92% 0, #F2B3A62E 0, transparent 46%), radial-gradient(circle at 4% 100%, #16AD8E26 0, transparent 44%), linear-gradient(160deg, #2E3836 0%, #222B29 100%); color: #DCE3E1; }
-#equipe .rotulo { color: #F3C5BA; }
-#equipe h2 em { color: #F3C5BA; }
-#equipe .cabeca p { color: #D5DDDB; }
-#equipe .equipe li { --acento: #F2B3A6; position: relative; overflow: hidden; border: 1px solid #FFFFFF22; background: linear-gradient(150deg, #FFFFFF14 0%, #FFFFFF08 100%); box-shadow: 0 18px 40px -26px #00000099, inset 0 1px 0 #FFFFFF1A; transition: border-color 300ms var(--ease), box-shadow 300ms var(--ease); }
-#equipe .equipe li:nth-child(2) { --acento: #5FD3B8; }
-#equipe .equipe li:nth-child(3) { --acento: #EBCB8B; }
-#equipe .equipe li::before { content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 3px; border-radius: 0 0 4px 4px; background: var(--acento); }
-#equipe .equipe li:hover { border-color: var(--acento); box-shadow: 0 22px 46px -26px #000000B3, 0 0 0 1px var(--acento), inset 0 1px 0 #FFFFFF1F; }
-#equipe .equipe-icone { border: 1px solid var(--acento); background: radial-gradient(circle at 35% 30%, #FFFFFF26, #FFFFFF0A 75%); box-shadow: 0 0 0 5px #FFFFFF0A; }
-#equipe .equipe-icone svg { color: var(--acento); }
-#equipe .equipe h3 { color: #fff; }
-#equipe .equipe p { color: #D5DDDB; }
-#equipe .equipe-nota { display: flex; align-items: flex-start; justify-content: center; gap: 10px; max-width: 720px; margin-top: 30px; padding: 14px 18px; border: 1px solid #FFFFFF1F; border-radius: 16px; background: #FFFFFF0A; color: #D5DDDB; text-align: left; }
-#equipe .equipe-nota .pend { display: block; margin-top: 8px; }
-@media (prefers-reduced-motion: reduce) { #equipe .equipe li { transition: none; } }
