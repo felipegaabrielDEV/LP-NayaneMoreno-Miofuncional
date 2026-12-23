@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/profissional/dra-nayane-topo-900.webp" imagesrcset="assets/profissional/dra-nayane-topo-560.webp 560w, assets/profissional/dra-nayane-topo-900.webp 900w" imagesizes="(min-width: 1024px) 460px, 86vw">
-    <link rel="stylesheet" href="styles.css?v=20261223-03">
+    <link rel="stylesheet" href="styles.css?v=20261223-04">
 </head>
 <body>
 
@@ -129,10 +129,11 @@
 <div class="previa-faixa" role="note">Prévia interna, fora do Google. <span class="pend">amarelo</span> falta informação · <span class="pend pend-validar">azul</span> texto escrito para a prévia, a validar com a Dra. Nayane</div>
 
 <!-- =========================== MENU =========================== -->
-<!-- O ícone da logo (dente com fio de aparelho) não entra neste site: só o nome, com a tipografia da logo. Ver .nome-marca no CSS. -->
+<!-- Ícone da logo (o mesmo da Ortodontia, a pedido do Felipe em 23/12/2026) ao lado do nome com a tipografia da logo. -->
 <header class="topo" id="topo">
     <div class="container topo-linha">
         <a class="marca" href="#inicio" aria-label="Dra. Nayane Moreno, início">
+            <span class="marca-icone" aria-hidden="true"><img src="assets/marca/logo-icone.png" alt="" width="160" height="132"></span>
             <span class="marca-texto">
                 <strong><span class="m1">Nayane</span><span class="m2">Moreno</span></strong>
                 <small>Miofuncional · CRO-SE 2301</small>
@@ -675,8 +676,8 @@
     <div class="container rodape-grade">
         <div class="rodape-marca">
             <a class="nome-marca" href="#inicio" aria-label="Dra. Nayane Moreno, início">
-                <strong><span class="m1">Nayane</span><span class="m2">Moreno</span></strong>
-                <small>Cirurgiã-Dentista</small>
+                <span class="marca-icone" aria-hidden="true"><img src="assets/marca/logo-icone.png" alt="" width="160" height="132"></span>
+                <span class="marca-texto-bloco"><strong><span class="m1">Nayane</span><span class="m2">Moreno</span></strong><small>Cirurgiã-Dentista</small></span>
             </a>
             <p>Avaliação e tratamento miofuncional em Aracaju.</p>
         </div>
@@ -788,10 +789,10 @@
 <!-- Ordem importa (a mesma da Ortodontia): eventos.js cria window.nayaneTrack; consent.js cria window.nmConsent; script.js
      monta os links do WhatsApp; rastreio.js reconhece a origem da visita (precisa vir antes do lead-form.js);
      lead-form.js abre o formulário nos botões do WhatsApp. -->
-<script src="eventos.js?v=20261223-03" defer></script>
-<script src="consent.js?v=20261223-03" defer></script>
-<script src="script.js?v=20261223-03" defer></script>
-<script src="rastreio.js?v=20261223-03" defer></script>
-<script src="lead-form.js?v=20261223-03" defer></script>
+<script src="eventos.js?v=20261223-04" defer></script>
+<script src="consent.js?v=20261223-04" defer></script>
+<script src="script.js?v=20261223-04" defer></script>
+<script src="rastreio.js?v=20261223-04" defer></script>
+<script src="lead-form.js?v=20261223-04" defer></script>
 </body>
 </html>

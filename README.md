@@ -28,7 +28,7 @@ HTML, CSS e JavaScript puros, sem framework nem build, publicados pelo GitHub Pa
 ├── rastreio.js                   # Origem da visita e link do WhatsApp (links da Tintim ainda vazios)
 ├── lead-form.js                  # Formulário curto antes do WhatsApp (idade, nome e WhatsApp)
 ├── assets/
-│   ├── marca/                    # Favicon provisório (sem a logo da Ortodontia)
+│   ├── marca/                    # Favicon e ícone da logo (os mesmos da Ortodontia)
 │   ├── profissional/             # Fotos da Dra. Nayane
 │   └── consultorio/              # Fotos do consultório
 ├── docs/
@@ -39,7 +39,7 @@ HTML, CSS e JavaScript puros, sem framework nem build, publicados pelo GitHub Pa
 
 **Seções da página, em ordem:** topo (pergunta para a família) · faixa de atalhos · Sinais para observar · Mitos comuns · Como é a avaliação · O tratamento em três etapas · Trabalho em conjunto (fono, fisioterapia respiratória, otorrino) · Sobre a Dra. · Consultório · Localização · Perguntas frequentes · Chamada final · Rodapé.
 
-**O que mudou em relação à Ortodontia:** o fio e o bráquete viraram uma onda (respiração); a logo com dente e fio saiu e ficou só o nome em texto; saíram convênios, antes e depois e depoimento; entraram sinais, mitos, etapas e equipe; o formulário pergunta a faixa de idade no lugar de "quem vai usar o aparelho" e convênio.
+**O que mudou em relação à Ortodontia:** o fio e o bráquete viraram uma onda (respiração); o ícone do dente com fio (o mesmo da Ortodontia) fica ao lado do nome em texto, a pedido do Felipe; saíram convênios, antes e depois e depoimento; entraram sinais, mitos, etapas e equipe; o formulário pergunta a faixa de idade no lugar de "quem vai usar o aparelho" e convênio.
 
 ## Como rodar localmente
 
@@ -70,7 +70,7 @@ Da Dra. Nayane:
 - [ ] Fotos do espaço de brincar (escalada, basquete, futebol e lousa), sem crianças ou com autorização escrita
 - [ ] Imagens do tratamento, só com autorização escrita do responsável
 - [ ] Validar as fotos ilustrativas dos sinais e das três etapas do tratamento (geradas por IA no ChatGPT e no Gemini, uma criança diferente em cada foto)
-- [ ] Uma logo sem "Ortodontia" (hoje: nome em texto). O favicon é o mesmo da Ortodontia, a pedido do Felipe em 11/12/2026
+- [ ] Logo própria da Miofuncional, se quiserem: hoje usa o ícone e o favicon da Ortodontia (dente com fio de aparelho), a pedido do Felipe, ao lado do nome em texto
 - [ ] Confirmar o CNPJ na política de privacidade (é o mesmo da Ortodontia)
 - [ ] Confirmar endereço e horário para este site (hoje: os mesmos do site de Ortodontia)
 - [ ] Confirmar a autorização do fabricante para usar a marca Myobrace no site
