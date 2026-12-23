@@ -1437,3 +1437,24 @@ body.sem-pendencias .previa-faixa { display: none; }
 .avaliacoes-reserva { display: grid; justify-items: center; gap: 18px; padding: 44px 16px; text-align: center; }
 .avaliacoes-reserva p { margin: 0; max-width: 46ch; color: var(--texto); font-size: .95rem; line-height: 1.6; }
 .avaliacoes-reserva .link-cookies { color: var(--botao); font-weight: 600; }
+
+/* ---------- Trabalho em conjunto: paleta mais variada ----------
+   A seção era toda em verde. Agora o fundo é o cinza grafite da marca (--tinta), com brilhos suaves em rosado e verde-sálvia
+   (os tons da blusa da Dra. e das fotos), e cada especialidade ganha o seu acento: rosado (fono), verde da marca (fisio)
+   e areia (otorrino). Vem por último de propósito e substitui as regras da seção escura só aqui (#equipe). */
+#equipe { background: radial-gradient(circle at 92% 0, #F2B3A62E 0, transparent 46%), radial-gradient(circle at 4% 100%, #16AD8E26 0, transparent 44%), linear-gradient(160deg, #2E3836 0%, #222B29 100%); color: #DCE3E1; }
+#equipe .rotulo { color: #F3C5BA; }
+#equipe h2 em { color: #F3C5BA; }
+#equipe .cabeca p { color: #D5DDDB; }
+#equipe .equipe li { --acento: #F2B3A6; position: relative; overflow: hidden; border: 1px solid #FFFFFF22; background: linear-gradient(150deg, #FFFFFF14 0%, #FFFFFF08 100%); box-shadow: 0 18px 40px -26px #00000099, inset 0 1px 0 #FFFFFF1A; transition: border-color 300ms var(--ease), box-shadow 300ms var(--ease); }
+#equipe .equipe li:nth-child(2) { --acento: #5FD3B8; }
+#equipe .equipe li:nth-child(3) { --acento: #EBCB8B; }
+#equipe .equipe li::before { content: ""; position: absolute; left: 20px; right: 20px; top: 0; height: 3px; border-radius: 0 0 4px 4px; background: var(--acento); }
+#equipe .equipe li:hover { border-color: var(--acento); box-shadow: 0 22px 46px -26px #000000B3, 0 0 0 1px var(--acento), inset 0 1px 0 #FFFFFF1F; }
+#equipe .equipe-icone { border: 1px solid var(--acento); background: radial-gradient(circle at 35% 30%, #FFFFFF26, #FFFFFF0A 75%); box-shadow: 0 0 0 5px #FFFFFF0A; }
+#equipe .equipe-icone svg { color: var(--acento); }
+#equipe .equipe h3 { color: #fff; }
+#equipe .equipe p { color: #D5DDDB; }
+#equipe .equipe-nota { display: flex; align-items: flex-start; justify-content: center; gap: 10px; max-width: 720px; margin-top: 30px; padding: 14px 18px; border: 1px solid #FFFFFF1F; border-radius: 16px; background: #FFFFFF0A; color: #D5DDDB; text-align: left; }
+#equipe .equipe-nota .pend { display: block; margin-top: 8px; }
+@media (prefers-reduced-motion: reduce) { #equipe .equipe li { transition: none; } }
