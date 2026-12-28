@@ -1478,3 +1478,14 @@ body.sem-pendencias .previa-faixa { display: none; }
 /* Telas de 320 px: o ícone encolhe para o nome e o botão do menu caberem sem rolagem. */
 @media (max-width: 359px) { .topo .marca { gap: 8px; } .topo .marca-icone img { width: 30px; } .topo .marca-texto small { letter-spacing: .1em; } }
 @media (max-width: 359px) { .nome-marca { gap: 8px; } .nome-marca .marca-icone img, .legal-topo .nome-marca .marca-icone img { width: 32px; } .nome-marca strong { font-size: 1.3rem; } }
+
+/* Cartões do passo a passo com mais de um parágrafo */
+.passo p + p { margin-top: 8px; }
+/* Espaço reservado para as fotos e vídeos de exercícios (só na prévia) */
+.exercicios { margin-top: 44px; text-align: center; }
+.exercicios h3 { margin-bottom: 18px; font-size: 1.25rem; }
+.exercicios ul { display: grid; gap: 16px; list-style: none; margin: 0 auto; padding: 0; max-width: 1080px; }
+.exercicios li { display: grid; place-content: center; justify-items: center; gap: 10px; aspect-ratio: 3 / 2; padding: 16px; border: 2px dashed var(--menta-2); border-radius: var(--raio); background: var(--branco); }
+.exercicio-tipo { color: var(--botao); font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+@media (min-width: 700px) { .exercicios ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+body.sem-pendencias .exercicios { display: none; }

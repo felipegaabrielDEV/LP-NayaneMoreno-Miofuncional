@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/profissional/dra-nayane-topo-900.webp" imagesrcset="assets/profissional/dra-nayane-topo-560.webp 560w, assets/profissional/dra-nayane-topo-900.webp 900w" imagesizes="(min-width: 1024px) 460px, 86vw">
-    <link rel="stylesheet" href="styles.css?v=20261223-04">
+    <link rel="stylesheet" href="styles.css?v=20261228-01">
 </head>
 <body>
 
@@ -251,8 +251,7 @@
         <div class="container">
             <header class="cabeca centro">
                 <span class="rotulo">Sinais para observar</span>
-                <h2 id="sinais-titulo">Seu filho faz <em>alguma destas coisas?</em></h2>
-                <p>Fique atento ao sono do seu filho! Pequenos sinais, grandes alertas!</p>
+                <h2 id="sinais-titulo">Fique atento ao sono do seu filho! <em>Pequenos sinais, grandes alertas!</em></h2>
                 <span class="pend pend-validar pend-bloco">A validar: a lista de sinais veio das respostas da Dra. no questionário de Ortodontia. Ela confirma os sinais e as palavras.</span>
             </header>
             <!-- Fotos ilustrativas, geradas por IA (nenhuma é de paciente). Cada sinal tem uma criança diferente.
@@ -360,7 +359,7 @@
                     <span class="passo-icone" aria-hidden="true"><svg><use href="#i-whatsapp"/></svg></span>
                 </li>
                 <li class="passo revelar">
-                    <div class="passo-cartao"><span class="passo-num" aria-hidden="true">02</span><div class="passo-texto"><h3><span class="sr">Etapa 2: </span>Avaliação</h3><p>A Dra. Nayane observa a respiração, a posição da língua, a mastigação e a postura, com testes simples no consultório, e pergunta à família como é o sono da criança.</p></div></div>
+                    <div class="passo-cartao"><span class="passo-num" aria-hidden="true">02</span><div class="passo-texto"><h3><span class="sr">Etapa 2: </span>Avaliação</h3><p>A avaliação Miofuncional inicia com um questionário com algumas perguntas sobre o sono, respiração e comportamento da criança.</p><p>Na consulta, a Dra. Nayane aplica testes respiratórios, de língua e de mastigação, a fim de avaliar além dos dentes! Os pais ficam sabendo se o filho possui alguma alteração respiratória que interfira no crescimento e desenvolvimento da criança.</p></div></div>
                     <span class="passo-icone" aria-hidden="true"><svg><use href="#i-search"/></svg></span>
                 </li>
                 <li class="passo revelar">
@@ -368,7 +367,7 @@
                     <span class="passo-icone" aria-hidden="true"><svg><use href="#i-prancheta"/></svg></span>
                 </li>
                 <li class="passo revelar">
-                    <div class="passo-cartao"><span class="passo-num" aria-hidden="true">04</span><div class="passo-texto"><h3><span class="sr">Etapa 4: </span>Exercícios e acompanhamento</h3><p>Quando há tratamento, ele combina consultas e exercícios em casa, com o apoio de um aplicativo, e dúvidas pelo WhatsApp.</p></div></div>
+                    <div class="passo-cartao"><span class="passo-num" aria-hidden="true">04</span><div class="passo-texto"><h3><span class="sr">Etapa 4: </span>Exercícios e acompanhamento</h3><p>O protocolo Miofuncional não é apenas utilizar um aparelho!</p><p>O tratamento Miofuncional envolve exercícios miofuncionais com a Dra. Nayane, de forma lúdica, com atividades de respiração, língua, lábio e toda a musculatura que participa do crescimento e desenvolvimento ósseo e dentário.</p><p>Nosso acompanhamento é diário, através do aplicativo em que a criança é monitorada em casa e também realiza exercícios desenvolvidos pela fonoaudióloga.</p></div></div>
                     <span class="passo-icone" aria-hidden="true"><svg><use href="#i-chat-pontos"/></svg></span>
                 </li>
             </ol>
@@ -436,6 +435,16 @@
                 </article>
             </div>
             <p class="nota-pequena">A indicação de cada etapa, a duração e a frequência das consultas dependem da avaliação de cada caso.</p>
+            <!-- Fotos e vídeos de exercícios, pedidos pela Dra. Nayane. Entram quando ela enviar o material, com autorização escrita
+                 do responsável quando aparecer criança. Some com "ocultar pendências" para nunca ir vazio ao ar. -->
+            <div class="exercicios">
+                <h3>Exercícios miofuncionais na prática</h3>
+                <ul>
+                    <li><span class="exercicio-tipo">Foto</span><span class="pend">[PENDENTE: exercício de respiração]</span></li>
+                    <li><span class="exercicio-tipo">Foto</span><span class="pend">[PENDENTE: exercício de língua e lábios]</span></li>
+                    <li><span class="exercicio-tipo">Vídeo</span><span class="pend">[PENDENTE: um exercício curto em vídeo]</span></li>
+                </ul>
+            </div>
             <div class="nota-centro">
                 <span class="pend pend-validar pend-bloco">A validar: as três etapas, o aparelho removível e a citação da Myobrace (credenciamento informado pela Dra.).</span>
                 <span class="pend pend-bloco">[PENDENTE: imagens reais do tratamento, só com autorização escrita. As fotos acima são ilustrativas, geradas por IA.]</span>
@@ -789,10 +798,10 @@
 <!-- Ordem importa (a mesma da Ortodontia): eventos.js cria window.nayaneTrack; consent.js cria window.nmConsent; script.js
      monta os links do WhatsApp; rastreio.js reconhece a origem da visita (precisa vir antes do lead-form.js);
      lead-form.js abre o formulário nos botões do WhatsApp. -->
-<script src="eventos.js?v=20261223-04" defer></script>
-<script src="consent.js?v=20261223-04" defer></script>
-<script src="script.js?v=20261223-04" defer></script>
-<script src="rastreio.js?v=20261223-04" defer></script>
-<script src="lead-form.js?v=20261223-04" defer></script>
+<script src="eventos.js?v=20261228-01" defer></script>
+<script src="consent.js?v=20261228-01" defer></script>
+<script src="script.js?v=20261228-01" defer></script>
+<script src="rastreio.js?v=20261228-01" defer></script>
+<script src="lead-form.js?v=20261228-01" defer></script>
 </body>
 </html>
