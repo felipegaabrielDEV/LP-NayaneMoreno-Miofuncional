@@ -95,6 +95,8 @@ Da agência:
 - [ ] Textos aplicados a pedido da Dra. em 22/12/2026, a conferir com a norma: "é possível diagnosticar a causa do ronco" (diagnóstico de ronco é ato médico, e o card que mandava ao otorrino saiu a pedido dela) e "para evitar cirurgias ou tratamentos mais complexos" (pode ser lido como promessa de resultado)
 - [ ] Fotos e vídeos de exercícios miofuncionais (pedido da Dra. Nayane): ela envia o material, com autorização escrita do responsável quando aparecer criança. O espaço está reservado no fim do bloco "Um protocolo em três etapas"
 - [ ] Confirmar o texto "exercícios desenvolvidos pela fonoaudióloga" e "acompanhamento diário" (texto da Dra., 28/12/2026)
+- [ ] Trabalho em conjunto (textos e nomes enviados pela Dra. em 28/12/2026): confirmar a palavra que faltou na frase da fonoaudiologia ("alterações nas funções da [?] e da deglutição"); confirmar que os três profissionais autorizam nome e Instagram no site; conferir a norma sobre "para evitar inflamações e infecções" (pode ser lido como promessa)
+- [ ] A nota "o consultório não faz diagnóstico de ronco nem de apneia" saiu do "Trabalho em conjunto" a pedido dela, mas a mesma frase segue em uma resposta das Dúvidas frequentes: confirmar se sai também
 - [ ] Conferir a norma do CFO e do CRO-SE por escrito (nome do tratamento, fronteira com a Fonoaudiologia e com a Fisioterapia, imagens e depoimentos)
 - [ ] Quando o domínio entrar: trocar a `<base>` da `404.html` para `/`, criar `CNAME`, `robots.txt` e `sitemap.xml` e pôr o `canonical`
 - [ ] Atualizar o estado no `CLAUDE.md` e, no `padrao-tecnico.md`, os eventos usados (`click_whatsapp`, sem telefone com hash, como na Ortodontia)
