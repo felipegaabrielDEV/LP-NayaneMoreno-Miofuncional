@@ -96,7 +96,7 @@ Da agência:
 - [ ] Fotos e vídeos de exercícios miofuncionais (pedido da Dra. Nayane): ela envia o material, com autorização escrita do responsável quando aparecer criança. O espaço está reservado no fim do bloco "Um protocolo em três etapas"
 - [ ] Confirmar o texto "exercícios desenvolvidos pela fonoaudióloga" e "acompanhamento diário" (texto da Dra., 28/12/2026)
 - [ ] Trabalho em conjunto (textos e nomes enviados pela Dra. em 28/12/2026): confirmar a palavra que faltou na frase da fonoaudiologia ("alterações nas funções da [?] e da deglutição"); confirmar que os três profissionais autorizam nome e Instagram no site; conferir a norma sobre "para evitar inflamações e infecções" (pode ser lido como promessa)
-- [ ] A nota "o consultório não faz diagnóstico de ronco nem de apneia" saiu do "Trabalho em conjunto" a pedido dela, mas a mesma frase segue em uma resposta das Dúvidas frequentes: confirmar se sai também
+- [ ] Resposta do ronco nas Dúvidas frequentes (texto da Dra., 28/12/2026): "realiza o diagnóstico, identifica a origem do ronco e indica o tratamento", conferir a norma, porque diagnóstico de ronco costuma ser ato médico. O aviso de que o consultório não faz esse diagnóstico saiu do site a pedido dela
 - [ ] Conferir a norma do CFO e do CRO-SE por escrito (nome do tratamento, fronteira com a Fonoaudiologia e com a Fisioterapia, imagens e depoimentos)
 - [ ] Quando o domínio entrar: trocar a `<base>` da `404.html` para `/`, criar `CNAME`, `robots.txt` e `sitemap.xml` e pôr o `canonical`
 - [ ] Atualizar o estado no `CLAUDE.md` e, no `padrao-tecnico.md`, os eventos usados (`click_whatsapp`, sem telefone com hash, como na Ortodontia)
