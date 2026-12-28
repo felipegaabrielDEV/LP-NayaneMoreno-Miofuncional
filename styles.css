@@ -1489,3 +1489,6 @@ body.sem-pendencias .previa-faixa { display: none; }
 .exercicio-tipo { color: var(--botao); font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 @media (min-width: 700px) { .exercicios ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 body.sem-pendencias .exercicios { display: none; }
+
+/* Símbolo de marca registrada ao lado de Myobrace */
+.reg { font-size: .65em; line-height: 0; vertical-align: super; margin-left: 1px; }
