@@ -85,7 +85,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="preload" as="image" href="assets/profissional/dra-nayane-topo-900.webp" imagesrcset="assets/profissional/dra-nayane-topo-560.webp 560w, assets/profissional/dra-nayane-topo-900.webp 900w" imagesizes="(min-width: 1024px) 460px, 86vw">
-    <link rel="stylesheet" href="styles.css?v=20261229-02">
+    <link rel="stylesheet" href="styles.css?v=20261229-03">
 </head>
 <body>
 
@@ -443,17 +443,39 @@
                 <h3>Exercícios miofuncionais <em>na prática</em></h3>
                 <p class="exercicios-intro">Respiração, lábios e língua trabalhados de forma lúdica, com a Dra. Nayane ao lado.</p>
                 <ul tabindex="0" aria-label="Vídeos e foto de exercícios">
-                    <li class="exercicio"><div class="exercicio-midia"><span class="exercicio-chip">Respiração</span><video src="assets/exercicios/bolhas.mp4" poster="assets/exercicios/bolhas.webp" muted loop playsinline preload="none" aria-label="Criança faz bolhas de sabão ao lado da Dra. Nayane"></video><button type="button" class="exercicio-play" aria-label="Reproduzir vídeo: Bolhas de sabão"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13l11-6.5z" fill="currentColor"/><path class="pausa" d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z" fill="currentColor"/></svg></button><span class="exercicio-tempo" aria-hidden="true"></span><div class="exercicio-texto"><h4>Bolhas de sabão</h4><p>Respiração e controle do sopro.</p></div></div></li>
-                    <li class="exercicio"><div class="exercicio-midia"><span class="exercicio-chip">Lábios</span><video src="assets/exercicios/balao.mp4" poster="assets/exercicios/balao.webp" muted loop playsinline preload="none" aria-label="Dra. Nayane e criança seguram balões com os lábios"></video><button type="button" class="exercicio-play" aria-label="Reproduzir vídeo: Balão"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13l11-6.5z" fill="currentColor"/><path class="pausa" d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z" fill="currentColor"/></svg></button><span class="exercicio-tempo" aria-hidden="true"></span><div class="exercicio-texto"><h4>Balão</h4><p>Força dos lábios e respiração.</p></div></div></li>
-                    <li class="exercicio"><div class="exercicio-midia"><span class="exercicio-chip">Língua</span><video src="assets/exercicios/lingua.mp4" poster="assets/exercicios/lingua.webp" muted loop playsinline preload="none" aria-label="Paciente faz exercício de língua com um instrumento"></video><button type="button" class="exercicio-play" aria-label="Reproduzir vídeo: Exercício de língua"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13l11-6.5z" fill="currentColor"/><path class="pausa" d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z" fill="currentColor"/></svg></button><span class="exercicio-tempo" aria-hidden="true"></span><div class="exercicio-texto"><h4>Exercício de língua</h4><p>Força e posição da língua.</p></div></div></li>
-                    <li class="exercicio"><div class="exercicio-midia"><span class="exercicio-chip">Lúdico</span><img src="assets/exercicios/tapete.webp" width="720" height="1080" loading="lazy" alt="Dra. Nayane e um paciente em atividade com cartas no tapete"><div class="exercicio-texto"><h4>Atividades no tapete</h4><p>O exercício vira brincadeira.</p></div></div></li>
+                    <li class="exercicio">
+                        <div class="exercicio-midia"><video src="assets/exercicios/bolhas.mp4" poster="assets/exercicios/bolhas.webp" muted loop playsinline preload="none" aria-label="Criança faz bolhas de sabão ao lado da Dra. Nayane"></video></div>
+                        <span class="exercicio-chip">Respiração</span>
+                        <div class="exercicio-painel"><h4>Bolhas de sabão</h4><p>Respiração e controle do sopro.</p><div class="exercicio-acoes"><button type="button" class="exercicio-botao exercicio-play" aria-label="Assistir: Bolhas de sabão"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13l11-6.5z" fill="currentColor"/><path class="pausa" d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z" fill="currentColor"/></svg><span>Assistir</span></button><button type="button" class="exercicio-botao exercicio-cheia" aria-label="Assistir em tela cheia: Bolhas de sabão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tela cheia</span></button></div><span class="exercicio-tempo" aria-hidden="true"></span></div>
+                    </li>
+                    <li class="exercicio">
+                        <div class="exercicio-midia"><video src="assets/exercicios/balao.mp4" poster="assets/exercicios/balao.webp" muted loop playsinline preload="none" aria-label="Dra. Nayane e criança seguram balões com os lábios"></video></div>
+                        <span class="exercicio-chip">Lábios</span>
+                        <div class="exercicio-painel"><h4>Balão</h4><p>Força dos lábios e respiração.</p><div class="exercicio-acoes"><button type="button" class="exercicio-botao exercicio-play" aria-label="Assistir: Balão"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13l11-6.5z" fill="currentColor"/><path class="pausa" d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z" fill="currentColor"/></svg><span>Assistir</span></button><button type="button" class="exercicio-botao exercicio-cheia" aria-label="Assistir em tela cheia: Balão"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tela cheia</span></button></div><span class="exercicio-tempo" aria-hidden="true"></span></div>
+                    </li>
+                    <li class="exercicio">
+                        <div class="exercicio-midia"><video src="assets/exercicios/lingua.mp4" poster="assets/exercicios/lingua.webp" muted loop playsinline preload="none" aria-label="Paciente faz exercício de língua com um instrumento"></video></div>
+                        <span class="exercicio-chip">Língua</span>
+                        <div class="exercicio-painel"><h4>Exercício de língua</h4><p>Força e posição da língua.</p><div class="exercicio-acoes"><button type="button" class="exercicio-botao exercicio-play" aria-label="Assistir: Exercício de língua"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M8 5.5v13l11-6.5z" fill="currentColor"/><path class="pausa" d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z" fill="currentColor"/></svg><span>Assistir</span></button><button type="button" class="exercicio-botao exercicio-cheia" aria-label="Assistir em tela cheia: Exercício de língua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tela cheia</span></button></div><span class="exercicio-tempo" aria-hidden="true"></span></div>
+                    </li>
+                    <li class="exercicio">
+                        <div class="exercicio-midia"><img src="assets/exercicios/tapete.webp" width="720" height="1080" loading="lazy" alt="Dra. Nayane e um paciente em atividade com cartas no tapete"></div>
+                        <span class="exercicio-chip">Lúdico</span>
+                        <div class="exercicio-painel"><h4>Atividades no tapete</h4><p>O exercício vira brincadeira.</p><div class="exercicio-acoes"><button type="button" class="exercicio-botao exercicio-cheia" data-ampliar data-nome="Atividades no tapete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ampliar foto</span></button></div></div>
+                    </li>
                 </ul>
+                <!-- Mais fotos: tocar em uma delas abre a foto ampliada (mesmo ampliador do consultório) -->
+                <div class="momentos">
+                    <figure class="momento" data-nome="Bolhas de sabão"><img src="assets/exercicios/momento-01.webp" width="900" height="1200" loading="lazy" alt="Menina sopra uma bolha de sabão"></figure>
+                    <figure class="momento" data-nome="Balão"><img src="assets/exercicios/momento-02.webp" width="576" height="819" loading="lazy" alt="Dra. Nayane ri com uma criança que enche um balão, sentadas no tapete"></figure>
+                    <figure class="momento" data-nome="Bolhas de sabão"><img src="assets/exercicios/momento-03.webp" width="464" height="632" loading="lazy" alt="Dra. Nayane sorri enquanto uma criança faz bolhas de sabão"></figure>
+                    <figure class="momento" data-nome="Balão"><img src="assets/exercicios/momento-04.webp" width="576" height="799" loading="lazy" alt="Dra. Nayane conta com os dedos durante o exercício do balão"></figure>
+                </div>
                 <p class="exercicios-credito">Dra. Nayane Moreno · Cirurgiã-Dentista · <span style="white-space:nowrap">CRO-SE 2301</span></p>
                 <span class="pend pend-validar pend-bloco">A validar: as legendas dos exercícios e o nome da atividade no tapete.</span>
             </div>
             <div class="nota-centro">
                 <span class="pend pend-validar pend-bloco">A validar: as três etapas, o aparelho miofuncional e a citação da Myobrace® (credenciamento informado pela Dra.).</span>
-                <span class="pend pend-bloco">[PENDENTE: imagens reais do tratamento, só com autorização escrita. As fotos acima são ilustrativas, geradas por IA.]</span>
                 <p>Quer entender se o seu filho precisa de alguma dessas etapas?</p>
                 <a class="botao botao-destaque" href="#" data-wa data-wa-origin="etapas"><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Agendar avaliação<span class="so-largo"> pelo WhatsApp</span></span></a>
             </div>
@@ -802,10 +824,10 @@
 <!-- Ordem importa (a mesma da Ortodontia): eventos.js cria window.nayaneTrack; consent.js cria window.nmConsent; script.js
      monta os links do WhatsApp; rastreio.js reconhece a origem da visita (precisa vir antes do lead-form.js);
      lead-form.js abre o formulário nos botões do WhatsApp. -->
-<script src="eventos.js?v=20261229-02" defer></script>
-<script src="consent.js?v=20261229-02" defer></script>
-<script src="script.js?v=20261229-02" defer></script>
-<script src="rastreio.js?v=20261229-02" defer></script>
-<script src="lead-form.js?v=20261229-02" defer></script>
+<script src="eventos.js?v=20261229-03" defer></script>
+<script src="consent.js?v=20261229-03" defer></script>
+<script src="script.js?v=20261229-03" defer></script>
+<script src="rastreio.js?v=20261229-03" defer></script>
+<script src="lead-form.js?v=20261229-03" defer></script>
 </body>
 </html>

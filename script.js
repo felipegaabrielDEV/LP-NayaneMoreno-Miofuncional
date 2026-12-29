@@ -251,7 +251,9 @@
     const telaPequena = window.matchMedia("(max-width: 1023px)");
     const grupos = [
         { itens: [...document.querySelectorAll("#consultorio .galeria-trilho figure")], sempre: true,
-          nome: (f, i) => "Consultório · foto " + (i + 1) }
+          nome: (f, i) => "Consultório · foto " + (i + 1) },
+        { itens: [...document.querySelectorAll(".exercicios [data-ampliar], .exercicios .momento")], sempre: true,
+          nome: (f) => "Exercícios · " + f.dataset.nome }
     ].filter(g => g.itens.length);
     if (grupos.length && typeof HTMLDialogElement === "function") {
         const dlg = document.createElement("dialog");
@@ -267,7 +269,7 @@
         const mostrar = i => {
             const total = grupo.itens.length;
             atual = (i + total) % total;
-            const f = grupo.itens[atual], foto = f.querySelector("img");
+            const f = grupo.itens[atual], foto = f.querySelector("img") || f.closest("li").querySelector("img");
             const nome = grupo.nome(f, atual);
             img.src = foto.currentSrc || foto.src;
             img.alt = foto.alt + (grupo.sempre ? "" : " (" + nome + ")");
@@ -344,10 +346,15 @@
         quandoPerto();
     }
 
-    /* Vídeos dos exercícios: tocam só no clique, um por vez, e pausam ao sair da tela */
+    /* Vídeos dos exercícios: duas opções, tocar no próprio cartão ou em tela cheia. Tocam só no clique, um por vez,
+       e pausam ao sair da tela. A tela cheia é a do navegador; no iPhone, abre o player do próprio aparelho. */
     const cartoesVideo = [...document.querySelectorAll(".exercicio")].filter((c) => c.querySelector("video"));
+    const emTelaCheia = () => document.fullscreenElement || document.webkitFullscreenElement;
     const olhoVideo = "IntersectionObserver" in window
-        ? new IntersectionObserver((itens) => itens.forEach((i) => { if (!i.isIntersecting) i.target.pause(); }), { threshold: 0.2 })
+        ? new IntersectionObserver((itens) => itens.forEach((i) => {
+            if (i.isIntersecting) { if (i.target.preload === "none") i.target.preload = "metadata"; }
+            else if (!emTelaCheia() && !i.target.webkitDisplayingFullscreen) i.target.pause();
+        }), { threshold: 0.2 })
         : null;
     cartoesVideo.forEach((cartao) => {
         const video = cartao.querySelector("video");
@@ -355,18 +362,32 @@
         const nome = cartao.querySelector("h4").textContent;
         const marcar = (tocando) => {
             cartao.classList.toggle("tocando", tocando);
-            botao.setAttribute("aria-label", (tocando ? "Pausar vídeo: " : "Reproduzir vídeo: ") + nome);
+            botao.querySelector("span").textContent = tocando ? "Pausar" : "Assistir";
+            botao.setAttribute("aria-label", (tocando ? "Pausar: " : "Assistir: ") + nome);
         };
-        const alternar = () => {
-            if (!video.paused) return video.pause();
+        const tocar = () => {
             cartoesVideo.forEach((c) => { if (c !== cartao) c.querySelector("video").pause(); });
-            video.play().catch(() => marcar(false));
+            return video.play().catch(() => marcar(false));
         };
+        const alternar = () => { if (video.paused) tocar(); else video.pause(); };
+        const telaCheia = () => {
+            const pedir = video.requestFullscreen || video.webkitRequestFullscreen;
+            if (pedir) {
+                video.controls = true;
+                Promise.resolve(pedir.call(video)).catch(() => { video.controls = false; });
+            } else if (video.webkitEnterFullscreen) {
+                const entrar = () => { try { video.webkitEnterFullscreen(); } catch (e) { /* segue tocando no cartão */ } };
+                if (video.readyState > 0) entrar(); else video.addEventListener("loadedmetadata", entrar, { once: true });
+            }
+            tocar();
+        };
+        ["fullscreenchange", "webkitfullscreenchange"].forEach((ev) => document.addEventListener(ev, () => { if (emTelaCheia() !== video) video.controls = false; }));
         video.addEventListener("play", () => marcar(true));
         video.addEventListener("pause", () => marcar(false));
         video.addEventListener("timeupdate", () => cartao.style.setProperty("--andamento", video.duration ? video.currentTime / video.duration : 0));
-        video.addEventListener("click", alternar);
+        video.addEventListener("click", () => { if (emTelaCheia() !== video) alternar(); });
         botao.addEventListener("click", alternar);
+        cartao.querySelector(".exercicio-cheia").addEventListener("click", telaCheia);
         olhoVideo?.observe(video);
     });
 })();
