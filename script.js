@@ -251,9 +251,7 @@
     const telaPequena = window.matchMedia("(max-width: 1023px)");
     const grupos = [
         { itens: [...document.querySelectorAll("#consultorio .galeria-trilho figure")], sempre: true,
-          nome: (f, i) => "Consultório · foto " + (i + 1) },
-        { itens: [...document.querySelectorAll(".exercicios [data-ampliar], .exercicios .momento")], sempre: true,
-          nome: (f) => "Exercícios · " + f.dataset.nome }
+          nome: (f, i) => "Consultório · foto " + (i + 1) }
     ].filter(g => g.itens.length);
     if (grupos.length && typeof HTMLDialogElement === "function") {
         const dlg = document.createElement("dialog");
@@ -269,7 +267,7 @@
         const mostrar = i => {
             const total = grupo.itens.length;
             atual = (i + total) % total;
-            const f = grupo.itens[atual], foto = f.querySelector("img") || f.closest("li").querySelector("img");
+            const f = grupo.itens[atual], foto = f.querySelector("img");
             const nome = grupo.nome(f, atual);
             img.src = foto.currentSrc || foto.src;
             img.alt = foto.alt + (grupo.sempre ? "" : " (" + nome + ")");
@@ -362,8 +360,7 @@
         const nome = cartao.querySelector("h4").textContent;
         const marcar = (tocando) => {
             cartao.classList.toggle("tocando", tocando);
-            botao.querySelector("span").textContent = tocando ? "Pausar" : "Assistir";
-            botao.setAttribute("aria-label", (tocando ? "Pausar: " : "Assistir: ") + nome);
+            botao.setAttribute("aria-label", (tocando ? "Pausar vídeo: " : "Reproduzir vídeo: ") + nome);
         };
         const tocar = () => {
             cartoesVideo.forEach((c) => { if (c !== cartao) c.querySelector("video").pause(); });
