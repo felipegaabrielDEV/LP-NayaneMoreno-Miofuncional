@@ -343,4 +343,30 @@
         };
         quandoPerto();
     }
+
+    /* Vídeos dos exercícios: tocam só no clique, um por vez, e pausam ao sair da tela */
+    const cartoesVideo = [...document.querySelectorAll(".exercicio")].filter((c) => c.querySelector("video"));
+    const olhoVideo = "IntersectionObserver" in window
+        ? new IntersectionObserver((itens) => itens.forEach((i) => { if (!i.isIntersecting) i.target.pause(); }), { threshold: 0.2 })
+        : null;
+    cartoesVideo.forEach((cartao) => {
+        const video = cartao.querySelector("video");
+        const botao = cartao.querySelector(".exercicio-play");
+        const nome = cartao.querySelector("h4").textContent;
+        const marcar = (tocando) => {
+            cartao.classList.toggle("tocando", tocando);
+            botao.setAttribute("aria-label", (tocando ? "Pausar vídeo: " : "Reproduzir vídeo: ") + nome);
+        };
+        const alternar = () => {
+            if (!video.paused) return video.pause();
+            cartoesVideo.forEach((c) => { if (c !== cartao) c.querySelector("video").pause(); });
+            video.play().catch(() => marcar(false));
+        };
+        video.addEventListener("play", () => marcar(true));
+        video.addEventListener("pause", () => marcar(false));
+        video.addEventListener("timeupdate", () => cartao.style.setProperty("--andamento", video.duration ? video.currentTime / video.duration : 0));
+        video.addEventListener("click", alternar);
+        botao.addEventListener("click", alternar);
+        olhoVideo?.observe(video);
+    });
 })();

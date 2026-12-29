@@ -1478,15 +1478,6 @@ body.sem-pendencias .previa-faixa { display: none; }
 
 /* Cartões do passo a passo com mais de um parágrafo */
 .passo p + p { margin-top: 8px; }
-/* Espaço reservado para as fotos e vídeos de exercícios (só na prévia) */
-.exercicios { margin-top: 44px; text-align: center; }
-.exercicios h3 { margin-bottom: 18px; font-size: 1.25rem; }
-.exercicios ul { display: grid; gap: 16px; list-style: none; margin: 0 auto; padding: 0; max-width: 1080px; }
-.exercicios li { display: grid; place-content: center; justify-items: center; gap: 10px; aspect-ratio: 3 / 2; padding: 16px; border: 2px dashed var(--menta-2); border-radius: var(--raio); background: var(--branco); }
-.exercicio-tipo { color: var(--botao); font-size: .76rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-@media (min-width: 700px) { .exercicios ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-body.sem-pendencias .exercicios { display: none; }
-
 /* Símbolo de marca registrada ao lado de Myobrace */
 .reg { font-size: .65em; line-height: 0; vertical-align: super; margin-left: 1px; }
 
@@ -1494,3 +1485,42 @@ body.sem-pendencias .exercicios { display: none; }
 .equipe .equipe-prof { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; margin-top: 8px; font-size: .88rem; }
 .equipe-prof strong { color: var(--tinta); font-weight: 600; }
 .equipe-prof a { display: inline-flex; align-items: center; min-height: 32px; color: var(--botao); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Exercícios na prática: vídeos curtos (sem som) e foto. A imagem ocupa o cartão inteiro e o texto fica sobre um
+   degradê no verde da marca. No celular, os cartões passam para o lado; no computador, os pares descem um degrau. */
+.exercicios { margin-top: 72px; text-align: center; }
+.exercicios h3 { margin: 0 0 10px; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1.18; letter-spacing: -.02em; }
+.exercicios h3 em { color: var(--botao); font-style: normal; font-weight: 300; }
+.exercicios-intro { max-width: 520px; margin: 0 auto 30px; }
+.exercicios ul { display: flex; gap: 14px; margin: 0 calc(var(--gutter) * -1); padding: 6px var(--gutter) 26px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.exercicios ul::-webkit-scrollbar { display: none; }
+.exercicio { flex: 0 0 76%; max-width: 320px; scroll-snap-align: center; border: 4px solid #fff; border-radius: 26px; background: #fff; box-shadow: var(--sombra-p); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.exercicio-midia { position: relative; overflow: hidden; aspect-ratio: 2 / 3; border-radius: 22px; background: var(--verde); isolation: isolate; }
+.exercicio-midia video, .exercicio-midia img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
+.exercicio-midia video { cursor: pointer; }
+.exercicio-midia::after { content: ""; position: absolute; inset: 56% 0 0; background: linear-gradient(to top, #0B2F28FA 22%, #0F3F36C7 52%, #0F3F3600); pointer-events: none; transition: opacity .4s; }
+.exercicio-chip { position: absolute; z-index: 2; top: 12px; left: 12px; padding: 7px 13px; border: 1px solid #FFFFFF99; border-radius: 999px; background: #FFFFFFD9; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--verde); font-size: .72rem; font-weight: 700; letter-spacing: .08em; line-height: 1; text-transform: uppercase; }
+.exercicio-texto { position: absolute; z-index: 2; inset: auto 0 0; padding: 0 18px 22px; text-align: left; pointer-events: none; }
+.exercicio-texto h4 { margin: 0 0 4px; color: #fff; font-size: 1.16rem; line-height: 1.25; }
+.exercicio-texto p { margin: 0; color: #DDEFE9; font-size: .9rem; line-height: 1.45; }
+.exercicio-play { position: absolute; z-index: 3; top: 12px; right: 12px; display: grid; place-items: center; width: 50px; height: 50px; border: 1px solid #FFFFFF; border-radius: 50%; background: #FFFFFFE0; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--botao); cursor: pointer; box-shadow: 0 0 0 6px #FFFFFF47, 0 10px 24px #0F3F3640; transition: background .3s, color .3s; }
+.exercicio-play svg { width: 26px; height: 26px; }
+.exercicio-play .pausa { display: none; }
+.exercicio-play:focus-visible, .exercicios ul:focus-visible { outline: 3px solid var(--botao); outline-offset: 3px; }
+/* O botão fica no canto para não cobrir o exercício. Tocando, vira pausa, e uma linha mostra o andamento. */
+.exercicio.tocando .exercicio-play .pausa { display: block; }
+.exercicio.tocando .exercicio-play .play { display: none; }
+.exercicio-tempo { position: absolute; z-index: 3; left: 0; bottom: 0; width: 100%; height: 4px; background: var(--marca); transform: scaleX(var(--andamento, 0)); transform-origin: left; }
+.exercicios .exercicios-credito { margin: 6px 0 16px; color: var(--verde-texto); font-size: .86rem; }
+@media (min-width: 900px) {
+    .exercicios ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 6px 0 44px; overflow: visible; }
+    .exercicio { max-width: none; }
+    .exercicio:nth-child(even) { translate: 0 26px; }
+    .exercicios .exercicios-credito { margin-top: 14px; }
+}
+@media (hover: hover) {
+    .exercicio:hover { transform: translateY(-6px); box-shadow: var(--sombra), 0 0 0 1px var(--marca); }
+    .exercicio:hover video, .exercicio:hover img { transform: scale(1.03); }
+    .exercicio-play:hover { background: var(--botao); color: #fff; }
+}
+@media (prefers-reduced-motion: reduce) { .exercicio, .exercicio-midia video, .exercicio-midia img { transition: none; } .exercicio:hover, .exercicio:hover video, .exercicio:hover img { transform: none; } }
