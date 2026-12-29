@@ -1531,3 +1531,17 @@ body.sem-pendencias .previa-faixa { display: none; }
 @media (hover: hover) { .exercicio-cheia:hover { background: var(--botao); color: #fff; } }
 .exercicio-midia video:fullscreen { object-fit: contain; background: #0B1513; transform: none; }
 .exercicio-midia video:-webkit-full-screen { object-fit: contain; background: #0B1513; transform: none; }
+
+/* Frase da Dra. no celular: a foto vai em cima, na largura do cartão, para não cortar o rosto nem os ombros.
+   As aspas viram um selo entre a foto e o texto. A partir de 700 px, vale o desenho com a foto ao lado. */
+@media (max-width: 699px) {
+    .citacao { grid-template-columns: 1fr; max-width: 460px; }
+    .citacao-foto { height: auto; min-height: 0; aspect-ratio: 1 / 1; object-position: 50% 0; }
+    .citacao-corpo { position: relative; align-items: center; gap: 16px; padding: 48px 22px 26px; text-align: center; }
+    .citacao p { font-size: clamp(1.12rem, 5vw, 1.35rem); line-height: 1.42; text-wrap: balance; }
+    .citacao p::before { position: absolute; top: -30px; left: 50%; display: grid; place-items: center; width: 60px; height: 60px; margin: 0 0 0 -30px; padding-top: 20px; box-sizing: border-box; border: 4px solid #fff; border-radius: 50%; background: var(--botao); color: #fff; font-size: 2.5rem; line-height: .5; }
+    .citacao figcaption { justify-items: center; }
+    .citacao figcaption strong { font-size: 1rem; }
+    .citacao figcaption small { font-size: .82rem; }
+}
+@media (min-width: 700px) and (max-width: 899px) { .citacao { grid-template-columns: 190px 1fr; } .citacao-corpo { padding: 24px 28px 22px; } }
