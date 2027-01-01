@@ -53,7 +53,7 @@ Abrir `http://localhost:8000/`. O botão **ocultar pendências** (canto de baixo
 
 Da Dra. Nayane:
 - [ ] Confirmar o nome do tratamento que pode ser anunciado ("Tratamento Miofuncional" é título de trabalho)
-- [ ] Faixa de idade da avaliação (respostas diferentes: 5 a 10, 5 a 12 e 6 a 12 anos); o formulário usa até 5, 6 a 12 e 13 ou mais
+- [ ] Dúvidas 1 e 2 (textos da Dra., 01/01/2027): a idade ficou "desde os 5 anos". Na 2, o texto dela dizia "corrige disfunções" e foi publicado como "atua em disfunções", para não prometer resultado: ela confirmar, e conferir a norma (ronco e bruxismo)
 - [ ] Validar o título do topo, a lista de sinais e os textos (vieram das respostas dela no questionário de Ortodontia)
 - [ ] Validar as respostas dos três mitos
 - [ ] Validar os testes da avaliação e dizer o nome do aplicativo de exercícios (e se pode ser citado)
